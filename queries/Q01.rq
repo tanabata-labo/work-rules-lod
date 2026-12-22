@@ -1,0 +1,13 @@
+# Q01 勤務間インターバルの条が加わったのは、どの版か
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT DISTINCT ?edition ?article WHERE {
+  ?t skos:prefLabel "勤務間インターバル制度"@ja .
+  ?a wr:change ?c ; dcterms:isPartOf/dcterms:identifier ?edition ; wr:articleNumber ?article .
+  ?c wr:changeType/skos:prefLabel "新設"@ja ; dcterms:subject ?t .
+}

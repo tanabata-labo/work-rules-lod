@@ -1,0 +1,14 @@
+# Q07 年次有給休暇の根拠の条文はどれか。同じ条文を根拠とする用語には、ほかに何があるか
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT DISTINCT ?law ?other WHERE {
+  ?t skos:prefLabel "年次有給休暇"@ja ; wr:legalBasis|wr:definedByLaw ?p .
+  ?p wr:lawArticle ?law .
+  ?o wr:legalBasis|wr:definedByLaw ?p ; skos:prefLabel ?other .
+  FILTER(?o != ?t)
+}

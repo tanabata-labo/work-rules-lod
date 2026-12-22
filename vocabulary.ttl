@@ -1,0 +1,3069 @@
+# 出典：厚生労働省ホームページ「モデル就業規則」。株式会社七夕研究所が加工して作成。厚生労働省が作成したものではない。CC BY 4.0
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ndl: <http://ndl.go.jp/dcndl/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wr: <https://lod.tanabata-inst.com/work-rules/def#> .
+@prefix xl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://lod.tanabata-inst.com/work-rules/label/c001-1> a xl:Label ;
+    xl:literalForm "実労働時間"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c001-pref> a xl:Label ;
+    ndl:transcription "ろうどうじかん"@ja-Hira ;
+    xl:literalForm "労働時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c002-pref> a xl:Label ;
+    ndl:transcription "ほうていろうどうじかん"@ja-Hira ;
+    xl:literalForm "法定労働時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c003-pref> a xl:Label ;
+    ndl:transcription "しょていろうどうじかん"@ja-Hira ;
+    xl:literalForm "所定労働時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c004-1> a xl:Label ;
+    xl:literalForm "1か月平均所定労働時間数"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c004-pref> a xl:Label ;
+    ndl:transcription "いっかげつのへいきんしょていろうどうじかんすう"@ja-Hira ;
+    xl:literalForm "1か月の平均所定労働時間数"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c005-pref> a xl:Label ;
+    ndl:transcription "しぎょうじこく"@ja-Hira ;
+    xl:literalForm "始業時刻"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c006-1> a xl:Label ;
+    xl:literalForm "終業の時刻"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c006-pref> a xl:Label ;
+    ndl:transcription "しゅうぎょうじこく"@ja-Hira ;
+    xl:literalForm "終業時刻"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c007-pref> a xl:Label ;
+    ndl:transcription "てまちじかん"@ja-Hira ;
+    xl:literalForm "手待ち時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c008-1> a xl:Label ;
+    xl:literalForm "休憩"@ja ;
+    wr:labelKind "略" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c008-pref> a xl:Label ;
+    ndl:transcription "きゅうけいじかん"@ja-Hira ;
+    xl:literalForm "休憩時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c009-1> a xl:Label ;
+    xl:literalForm "インターバル時間"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c009-pref> a xl:Label ;
+    ndl:transcription "きゅうそくじかん"@ja-Hira ;
+    xl:literalForm "休息時間（勤務間インターバル）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c010-1> a xl:Label ;
+    xl:literalForm "勤務間インターバル"@ja ;
+    wr:labelKind "略" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c010-pref> a xl:Label ;
+    ndl:transcription "きんむかんいんたーばるせいど"@ja-Hira ;
+    xl:literalForm "勤務間インターバル制度"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c011-pref> a xl:Label ;
+    ndl:transcription "だいしょうきゅうそく"@ja-Hira ;
+    xl:literalForm "代償休息"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c012-1> a xl:Label ;
+    xl:literalForm "交替制"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c012-pref> a xl:Label ;
+    ndl:transcription "こうたいきんむ"@ja-Hira ;
+    xl:literalForm "交替勤務"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c013-pref> a xl:Label ;
+    ndl:transcription "いっぱんきんむ"@ja-Hira ;
+    xl:literalForm "一般勤務"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c014-1> a xl:Label ;
+    xl:literalForm "番方"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c014-pref> a xl:Label ;
+    ndl:transcription "しゅうぎょうばん"@ja-Hira ;
+    xl:literalForm "就業番"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c015-pref> a xl:Label ;
+    ndl:transcription "にっきん"@ja-Hira ;
+    xl:literalForm "日勤"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c016-pref> a xl:Label ;
+    ndl:transcription "じゅんやきん"@ja-Hira ;
+    xl:literalForm "準夜勤"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c017-pref> a xl:Label ;
+    ndl:transcription "やきん"@ja-Hira ;
+    xl:literalForm "夜勤"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c018-1> a xl:Label ;
+    xl:literalForm "勤務割表"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c018-pref> a xl:Label ;
+    ndl:transcription "しふとひょう"@ja-Hira ;
+    xl:literalForm "シフト表"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c019-pref> a xl:Label ;
+    ndl:transcription "へんけいろうどうじかんせい"@ja-Hira ;
+    xl:literalForm "変形労働時間制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c020-pref> a xl:Label ;
+    ndl:transcription "いっかげつたんいのへんけいろうどうじかんせい"@ja-Hira ;
+    xl:literalForm "1か月単位の変形労働時間制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c021-pref> a xl:Label ;
+    ndl:transcription "いちねんたんいのへんけいろうどうじかんせい"@ja-Hira ;
+    xl:literalForm "1年単位の変形労働時間制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c022-pref> a xl:Label ;
+    ndl:transcription "へんけいきかん"@ja-Hira ;
+    xl:literalForm "変形期間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c023-1> a xl:Label ;
+    xl:literalForm "対象期間"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c023-pref> a xl:Label ;
+    ndl:transcription "たいしょうきかん"@ja-Hira ;
+    xl:literalForm "対象期間（変形労働時間制）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c024-1> a xl:Label ;
+    xl:literalForm "対象期間"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c024-pref> a xl:Label ;
+    ndl:transcription "たいしょうきかん"@ja-Hira ;
+    xl:literalForm "対象期間（三六協定）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c025-1> a xl:Label ;
+    xl:literalForm "特定期間"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c025-pref> a xl:Label ;
+    ndl:transcription "とくていきかん"@ja-Hira ;
+    xl:literalForm "特定期間（変形労働時間制）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c026-pref> a xl:Label ;
+    ndl:transcription "しゅうよんじゅうじかんろうどうせい"@ja-Hira ;
+    xl:literalForm "週40時間労働制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c027-pref> a xl:Label ;
+    ndl:transcription "じかんがいろうどう"@ja-Hira ;
+    xl:literalForm "時間外労働"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c028-1> a xl:Label ;
+    xl:literalForm "残業"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c028-2> a xl:Label ;
+    xl:literalForm "所定労働時間外労働"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c028-pref> a xl:Label ;
+    ndl:transcription "しょていがいろうどう"@ja-Hira ;
+    xl:literalForm "所定外労働"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c029-pref> a xl:Label ;
+    ndl:transcription "きゅうじつろうどう"@ja-Hira ;
+    xl:literalForm "休日労働"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c030-1> a xl:Label ;
+    xl:literalForm "深夜業"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c030-pref> a xl:Label ;
+    ndl:transcription "しんやろうどう"@ja-Hira ;
+    xl:literalForm "深夜労働"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c031-1> a xl:Label ;
+    xl:literalForm "36協定"@ja ;
+    wr:labelKind "表記" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c031-2> a xl:Label ;
+    xl:literalForm "時間外・休日労働に関する協定"@ja ;
+    wr:labelKind "全" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c031-pref> a xl:Label ;
+    ndl:transcription "さぶろくきょうてい"@ja-Hira ;
+    xl:literalForm "三六協定"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c032-pref> a xl:Label ;
+    ndl:transcription "とくべつじょうこう"@ja-Hira ;
+    xl:literalForm "特別条項"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c033-pref> a xl:Label ;
+    ndl:transcription "げんどじかん"@ja-Hira ;
+    xl:literalForm "限度時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c034-pref> a xl:Label ;
+    ndl:transcription "じかんがいろうどうのじょうげんきせい"@ja-Hira ;
+    xl:literalForm "時間外労働の上限規制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c035-pref> a xl:Label ;
+    ndl:transcription "けんこうふくしかくほそち"@ja-Hira ;
+    xl:literalForm "健康福祉確保措置"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c036-pref> a xl:Label ;
+    ndl:transcription "きゅうじつ"@ja-Hira ;
+    xl:literalForm "休日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c037-pref> a xl:Label ;
+    ndl:transcription "ほうていきゅうじつ"@ja-Hira ;
+    xl:literalForm "法定休日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c038-1> a xl:Label ;
+    xl:literalForm "法定外の休日"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c038-pref> a xl:Label ;
+    ndl:transcription "ほうていがいきゅうじつ"@ja-Hira ;
+    xl:literalForm "法定外休日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c039-1> a xl:Label ;
+    xl:literalForm "休日の振替"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c039-pref> a xl:Label ;
+    ndl:transcription "ふりかえきゅうじつ"@ja-Hira ;
+    xl:literalForm "振替休日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c040-pref> a xl:Label ;
+    ndl:transcription "だいきゅう"@ja-Hira ;
+    xl:literalForm "代休"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c041-pref> a xl:Label ;
+    ndl:transcription "しゅうきゅうふつかせい"@ja-Hira ;
+    xl:literalForm "週休2日制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c042-pref> a xl:Label ;
+    ndl:transcription "かんぜんしゅうきゅうふつかせい"@ja-Hira ;
+    xl:literalForm "完全週休2日制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c043-pref> a xl:Label ;
+    ndl:transcription "しゅうきゅういちにちせい"@ja-Hira ;
+    xl:literalForm "週休1日制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c044-pref> a xl:Label ;
+    ndl:transcription "こくみんのしゅくじつ"@ja-Hira ;
+    xl:literalForm "国民の祝日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c045-1> a xl:Label ;
+    xl:literalForm "勤務日"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c045-2> a xl:Label ;
+    xl:literalForm "労働日"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c045-3> a xl:Label ;
+    xl:literalForm "出勤日"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c045-pref> a xl:Label ;
+    ndl:transcription "しょていろうどうび"@ja-Hira ;
+    xl:literalForm "所定労働日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c046-pref> a xl:Label ;
+    ndl:transcription "きさんび"@ja-Hira ;
+    xl:literalForm "起算日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c047-pref> a xl:Label ;
+    ndl:transcription "きゅうか"@ja-Hira ;
+    xl:literalForm "休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c048-pref> a xl:Label ;
+    ndl:transcription "きゅうぎょう"@ja-Hira ;
+    xl:literalForm "休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c049-pref> a xl:Label ;
+    ndl:transcription "とくべつきゅうか"@ja-Hira ;
+    xl:literalForm "特別休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c050-1> a xl:Label ;
+    xl:literalForm "年休"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c050-2> a xl:Label ;
+    xl:literalForm "有休"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c050-3> a xl:Label ;
+    xl:literalForm "有給休暇"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c050-pref> a xl:Label ;
+    ndl:transcription "ねんじゆうきゅうきゅうか"@ja-Hira ;
+    xl:literalForm "年次有給休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c051-1> a xl:Label ;
+    xl:literalForm "時間単位の年次有給休暇"@ja ;
+    wr:labelKind "全" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c051-pref> a xl:Label ;
+    ndl:transcription "じかんたんいねんきゅう"@ja-Hira ;
+    xl:literalForm "時間単位年休"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c052-1> a xl:Label ;
+    xl:literalForm "年次有給休暇の計画的付与"@ja ;
+    wr:labelKind "全" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c052-pref> a xl:Label ;
+    ndl:transcription "けいかくてきふよ"@ja-Hira ;
+    xl:literalForm "計画的付与"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c053-1> a xl:Label ;
+    xl:literalForm "時季指定"@ja ;
+    wr:labelKind "略" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c053-pref> a xl:Label ;
+    ndl:transcription "しようしゃによるじきしてい"@ja-Hira ;
+    xl:literalForm "使用者による時季指定"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c054-pref> a xl:Label ;
+    ndl:transcription "じきへんこうけん"@ja-Hira ;
+    xl:literalForm "時季変更権"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c055-1> a xl:Label ;
+    xl:literalForm "基準日"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c055-pref> a xl:Label ;
+    ndl:transcription "きじゅんび"@ja-Hira ;
+    xl:literalForm "基準日（年次有給休暇）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c056-1> a xl:Label ;
+    xl:literalForm "継続勤務期間"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c056-pref> a xl:Label ;
+    ndl:transcription "きんぞくきかん"@ja-Hira ;
+    xl:literalForm "勤続期間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c057-pref> a xl:Label ;
+    ndl:transcription "しゅっきんりつ"@ja-Hira ;
+    xl:literalForm "出勤率"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c058-1> a xl:Label ;
+    xl:literalForm "産前産後休業"@ja ;
+    wr:labelKind "表記" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c058-2> a xl:Label ;
+    xl:literalForm "産休"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c058-pref> a xl:Label ;
+    ndl:transcription "さんぜんさんごのきゅうぎょう"@ja-Hira ;
+    xl:literalForm "産前産後の休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c059-pref> a xl:Label ;
+    ndl:transcription "さんぜんきゅうぎょう"@ja-Hira ;
+    xl:literalForm "産前休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c060-pref> a xl:Label ;
+    ndl:transcription "さんごきゅうぎょう"@ja-Hira ;
+    xl:literalForm "産後休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c061-pref> a xl:Label ;
+    ndl:transcription "いくじじかん"@ja-Hira ;
+    xl:literalForm "育児時間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c062-pref> a xl:Label ;
+    ndl:transcription "せいりきゅうか"@ja-Hira ;
+    xl:literalForm "生理休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c063-1> a xl:Label ;
+    xl:literalForm "母性健康管理措置"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c063-pref> a xl:Label ;
+    ndl:transcription "ぼせいけんこうかんりのそち"@ja-Hira ;
+    xl:literalForm "母性健康管理の措置"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c064-1> a xl:Label ;
+    xl:literalForm "育休"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c064-pref> a xl:Label ;
+    ndl:transcription "いくじきゅうぎょう"@ja-Hira ;
+    xl:literalForm "育児休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c065-1> a xl:Label ;
+    xl:literalForm "産後パパ育休"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c065-pref> a xl:Label ;
+    ndl:transcription "しゅっしょうじいくじきゅうぎょう"@ja-Hira ;
+    xl:literalForm "出生時育児休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c066-pref> a xl:Label ;
+    ndl:transcription "かいごきゅうぎょう"@ja-Hira ;
+    xl:literalForm "介護休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c067-1> a xl:Label ;
+    xl:literalForm "子の看護休暇"@ja ;
+    wr:labelKind "旧" ;
+    wr:notInText true ;
+    wr:replacedIn <https://lod.tanabata-inst.com/work-rules/version/r07-12> .
+
+<https://lod.tanabata-inst.com/work-rules/label/c067-pref> a xl:Label ;
+    ndl:transcription "このかんごとうきゅうか"@ja-Hira ;
+    xl:literalForm "子の看護等休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c068-pref> a xl:Label ;
+    ndl:transcription "かいごきゅうか"@ja-Hira ;
+    xl:literalForm "介護休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c069-1> a xl:Label ;
+    xl:literalForm "短時間勤務制度"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c069-pref> a xl:Label ;
+    ndl:transcription "しょていろうどうじかんのたんしゅくそち"@ja-Hira ;
+    xl:literalForm "所定労働時間の短縮措置"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c070-1> a xl:Label ;
+    xl:literalForm "不妊治療のための休暇"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c070-pref> a xl:Label ;
+    ndl:transcription "ふにんちりょうきゅうか"@ja-Hira ;
+    xl:literalForm "不妊治療休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c071-pref> a xl:Label ;
+    ndl:transcription "ふにんちりょうのためのきゅうぎょう"@ja-Hira ;
+    xl:literalForm "不妊治療のための休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c072-pref> a xl:Label ;
+    ndl:transcription "けいちょうきゅうか"@ja-Hira ;
+    xl:literalForm "慶弔休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c073-pref> a xl:Label ;
+    ndl:transcription "びょうききゅうか"@ja-Hira ;
+    xl:literalForm "病気休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c074-1> a xl:Label ;
+    xl:literalForm "裁判員休暇"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c074-pref> a xl:Label ;
+    ndl:transcription "さいばんいんとうのためのきゅうか"@ja-Hira ;
+    xl:literalForm "裁判員等のための休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c075-1> a xl:Label ;
+    xl:literalForm "立候補休暇"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c075-pref> a xl:Label ;
+    ndl:transcription "りっこうほのためのきゅうか"@ja-Hira ;
+    xl:literalForm "立候補のための休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c076-pref> a xl:Label ;
+    ndl:transcription "ぼらんてぃあきゅうか"@ja-Hira ;
+    xl:literalForm "ボランティア休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c077-pref> a xl:Label ;
+    ndl:transcription "どなーきゅうか"@ja-Hira ;
+    xl:literalForm "ドナー休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c078-pref> a xl:Label ;
+    ndl:transcription "はんざいひがいしゃとうのひがいかいふくのためのきゅうか"@ja-Hira ;
+    xl:literalForm "犯罪被害者等の被害回復のための休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c079-pref> a xl:Label ;
+    ndl:transcription "こうねんきしょうじょうによるたいちょうふりょうとうのためのきゅうか"@ja-Hira ;
+    xl:literalForm "更年期症状による体調不良等のための休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c080-pref> a xl:Label ;
+    ndl:transcription "だいたいきゅうか"@ja-Hira ;
+    xl:literalForm "代替休暇"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c081-1> a xl:Label ;
+    xl:literalForm "換算率"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c081-pref> a xl:Label ;
+    ndl:transcription "かんさんりつ"@ja-Hira ;
+    xl:literalForm "換算率（代替休暇）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c082-pref> a xl:Label ;
+    ndl:transcription "りんじきゅうぎょう"@ja-Hira ;
+    xl:literalForm "臨時休業"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c083-pref> a xl:Label ;
+    ndl:transcription "けっきん"@ja-Hira ;
+    xl:literalForm "欠勤"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c084-pref> a xl:Label ;
+    ndl:transcription "ちこく"@ja-Hira ;
+    xl:literalForm "遅刻"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c085-pref> a xl:Label ;
+    ndl:transcription "そうたい"@ja-Hira ;
+    xl:literalForm "早退"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c086-pref> a xl:Label ;
+    ndl:transcription "しようがいしゅつ"@ja-Hira ;
+    xl:literalForm "私用外出"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c087-1> a xl:Label ;
+    xl:literalForm "給与"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c087-2> a xl:Label ;
+    xl:literalForm "給料"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c087-pref> a xl:Label ;
+    ndl:transcription "ちんぎん"@ja-Hira ;
+    xl:literalForm "賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c088-pref> a xl:Label ;
+    ndl:transcription "きほんきゅう"@ja-Hira ;
+    xl:literalForm "基本給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c089-1> a xl:Label ;
+    xl:literalForm "月給制"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c089-pref> a xl:Label ;
+    ndl:transcription "げっきゅう"@ja-Hira ;
+    xl:literalForm "月給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c090-pref> a xl:Label ;
+    ndl:transcription "にっきゅうげっきゅう"@ja-Hira ;
+    xl:literalForm "日給月給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c091-1> a xl:Label ;
+    xl:literalForm "日給制"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c091-pref> a xl:Label ;
+    ndl:transcription "にっきゅう"@ja-Hira ;
+    xl:literalForm "日給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c092-1> a xl:Label ;
+    xl:literalForm "時間給制"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c092-2> a xl:Label ;
+    xl:literalForm "時給"@ja ;
+    wr:labelKind "略" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c092-pref> a xl:Label ;
+    ndl:transcription "じかんきゅう"@ja-Hira ;
+    xl:literalForm "時間給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c093-1> a xl:Label ;
+    xl:literalForm "諸手当"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c093-pref> a xl:Label ;
+    ndl:transcription "てあて"@ja-Hira ;
+    xl:literalForm "手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c094-pref> a xl:Label ;
+    ndl:transcription "かぞくてあて"@ja-Hira ;
+    xl:literalForm "家族手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c095-pref> a xl:Label ;
+    ndl:transcription "はいぐうしゃてあて"@ja-Hira ;
+    xl:literalForm "配偶者手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c096-pref> a xl:Label ;
+    ndl:transcription "つうきんてあて"@ja-Hira ;
+    xl:literalForm "通勤手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c097-pref> a xl:Label ;
+    ndl:transcription "やくつきてあて"@ja-Hira ;
+    xl:literalForm "役付手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c098-pref> a xl:Label ;
+    ndl:transcription "ぎのうしかくてあて"@ja-Hira ;
+    xl:literalForm "技能・資格手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c099-1> a xl:Label ;
+    xl:literalForm "精皆勤手当"@ja ;
+    wr:labelKind "準" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c099-pref> a xl:Label ;
+    ndl:transcription "せいきんてあて"@ja-Hira ;
+    xl:literalForm "精勤手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c100-pref> a xl:Label ;
+    ndl:transcription "じゅうたくてあて"@ja-Hira ;
+    xl:literalForm "住宅手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c101-pref> a xl:Label ;
+    ndl:transcription "べっきょてあて"@ja-Hira ;
+    xl:literalForm "別居手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c102-pref> a xl:Label ;
+    ndl:transcription "しじょきょういくてあて"@ja-Hira ;
+    xl:literalForm "子女教育手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c103-pref> a xl:Label ;
+    ndl:transcription "しょくむてあて"@ja-Hira ;
+    xl:literalForm "職務手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c104-pref> a xl:Label ;
+    ndl:transcription "たんしんふにんてあて"@ja-Hira ;
+    xl:literalForm "単身赴任手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c105-pref> a xl:Label ;
+    ndl:transcription "えいぎょうてあて"@ja-Hira ;
+    xl:literalForm "営業手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c106-1> a xl:Label ;
+    xl:literalForm "ボーナス"@ja ;
+    wr:labelKind "同義" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c106-pref> a xl:Label ;
+    ndl:transcription "しょうよ"@ja-Hira ;
+    xl:literalForm "賞与"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c107-1> a xl:Label ;
+    xl:literalForm "算定対象期間"@ja ;
+    wr:labelKind "限定子なし" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c107-pref> a xl:Label ;
+    ndl:transcription "さんていたいしょうきかん"@ja-Hira ;
+    xl:literalForm "算定対象期間（賞与）"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c108-pref> a xl:Label ;
+    ndl:transcription "しょうきゅう"@ja-Hira ;
+    xl:literalForm "昇給"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c109-1> a xl:Label ;
+    xl:literalForm "最低賃金"@ja ;
+    wr:labelKind "略" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c109-pref> a xl:Label ;
+    ndl:transcription "さいていちんぎんがく"@ja-Hira ;
+    xl:literalForm "最低賃金額"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c110-pref> a xl:Label ;
+    ndl:transcription "わりましちんぎん"@ja-Hira ;
+    xl:literalForm "割増賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c111-1> a xl:Label ;
+    xl:literalForm "時間外労働の割増賃金"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c111-pref> a xl:Label ;
+    ndl:transcription "じかんがいろうどうわりましちんぎん"@ja-Hira ;
+    xl:literalForm "時間外労働割増賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c112-1> a xl:Label ;
+    xl:literalForm "休日労働の割増賃金"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c112-pref> a xl:Label ;
+    ndl:transcription "きゅうじつろうどうわりましちんぎん"@ja-Hira ;
+    xl:literalForm "休日労働割増賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c113-1> a xl:Label ;
+    xl:literalForm "深夜労働の割増賃金"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c113-pref> a xl:Label ;
+    ndl:transcription "しんやろうどうわりましちんぎん"@ja-Hira ;
+    xl:literalForm "深夜労働割増賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c114-1> a xl:Label ;
+    xl:literalForm "割増率"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c114-pref> a xl:Label ;
+    ndl:transcription "わりましちんぎんりつ"@ja-Hira ;
+    xl:literalForm "割増賃金率"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c115-1> a xl:Label ;
+    xl:literalForm "所定労働時間労働した場合に支払われる通常の賃金"@ja ;
+    wr:labelKind "全" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c115-pref> a xl:Label ;
+    ndl:transcription "つうじょうのちんぎん"@ja-Hira ;
+    xl:literalForm "通常の賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c116-pref> a xl:Label ;
+    ndl:transcription "へいきんちんぎん"@ja-Hira ;
+    xl:literalForm "平均賃金"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c117-pref> a xl:Label ;
+    ndl:transcription "きゅうぎょうてあて"@ja-Hira ;
+    xl:literalForm "休業手当"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c118-1> a xl:Label ;
+    xl:literalForm "賃金の計算期間"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c118-pref> a xl:Label ;
+    ndl:transcription "ちんぎんけいさんきかん"@ja-Hira ;
+    xl:literalForm "賃金計算期間"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c119-1> a xl:Label ;
+    xl:literalForm "賃金計算締切日"@ja ;
+    wr:labelKind "表記" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c119-pref> a xl:Label ;
+    ndl:transcription "ちんぎんしめきりび"@ja-Hira ;
+    xl:literalForm "賃金締切日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c120-1> a xl:Label ;
+    xl:literalForm "支払日"@ja ;
+    wr:labelKind "略" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c120-pref> a xl:Label ;
+    ndl:transcription "ちんぎんしはらいび"@ja-Hira ;
+    xl:literalForm "賃金支払日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c121-1> a xl:Label ;
+    xl:literalForm "賃金からの控除"@ja ;
+    wr:labelKind "表記" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c121-pref> a xl:Label ;
+    ndl:transcription "ちんぎんこうじょ"@ja-Hira ;
+    xl:literalForm "賃金控除"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c122-1> a xl:Label ;
+    xl:literalForm "賃金の減額"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c122-pref> a xl:Label ;
+    ndl:transcription "けっきんこうじょ"@ja-Hira ;
+    xl:literalForm "欠勤控除"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c123-pref> a xl:Label ;
+    ndl:transcription "ちんぎんのでじたるばらい"@ja-Hira ;
+    xl:literalForm "賃金のデジタル払い"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c124-1> a xl:Label ;
+    xl:literalForm "非常時払"@ja ;
+    wr:labelKind "法令" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c124-pref> a xl:Label ;
+    ndl:transcription "ちんぎんのひじょうじばらい"@ja-Hira ;
+    xl:literalForm "賃金の非常時払い"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c125-1> a xl:Label ;
+    xl:literalForm "従業員"@ja ;
+    wr:labelKind "同義" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c125-pref> a xl:Label ;
+    ndl:transcription "ろうどうしゃ"@ja-Hira ;
+    xl:literalForm "労働者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c126-pref> a xl:Label ;
+    ndl:transcription "しようしゃ"@ja-Hira ;
+    xl:literalForm "使用者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c127-1> a xl:Label ;
+    xl:literalForm "会社"@ja ;
+    wr:labelKind "準" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c127-pref> a xl:Label ;
+    ndl:transcription "じぎょうぬし"@ja-Hira ;
+    xl:literalForm "事業主"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c128-pref> a xl:Label ;
+    ndl:transcription "ろうどうしゃだいひょう"@ja-Hira ;
+    xl:literalForm "労働者代表"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c129-pref> a xl:Label ;
+    ndl:transcription "かはんすうだいひょうしゃ"@ja-Hira ;
+    xl:literalForm "過半数代表者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c130-1> a xl:Label ;
+    xl:literalForm "監督又は管理の地位にある者"@ja ;
+    wr:labelKind "法令" ;
+    wr:notInText true .
+
+<https://lod.tanabata-inst.com/work-rules/label/c130-pref> a xl:Label ;
+    ndl:transcription "かんりかんとくしゃ"@ja-Hira ;
+    xl:literalForm "管理監督者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c131-pref> a xl:Label ;
+    ndl:transcription "にんさんぷ"@ja-Hira ;
+    xl:literalForm "妊産婦"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c132-pref> a xl:Label ;
+    ndl:transcription "ねんしょうしゃ"@ja-Hira ;
+    xl:literalForm "年少者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c133-pref> a xl:Label ;
+    ndl:transcription "しょていろうどうにっすうがすくないもの"@ja-Hira ;
+    xl:literalForm "所定労働日数が少ない者"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c134-pref> a xl:Label ;
+    ndl:transcription "とくれいそちたいしょうじぎょうじょう"@ja-Hira ;
+    xl:literalForm "特例措置対象事業場"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c135-1> a xl:Label ;
+    xl:literalForm "労働者代表との書面による協定"@ja ;
+    wr:labelKind "全" .
+
+<https://lod.tanabata-inst.com/work-rules/label/c135-pref> a xl:Label ;
+    ndl:transcription "ろうしきょうてい"@ja-Hira ;
+    xl:literalForm "労使協定"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/label/c136-pref> a xl:Label ;
+    ndl:transcription "しょていきゅうじつ"@ja-Hira ;
+    xl:literalForm "所定休日"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/10/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_10> ;
+    dcterms:title "労働基準法第10条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第10条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/12/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_12> ;
+    dcterms:title "労働基準法第12条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第12条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/25/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_25> ;
+    dcterms:title "労働基準法第25条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第25条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/34/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_34> ;
+    dcterms:title "労働基準法第34条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第34条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/41/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_41> ;
+    dcterms:title "労働基準法第41条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第41条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/60/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_60> ;
+    dcterms:title "労働基準法第60条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第60条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/64_3/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_64_3> ;
+    dcterms:title "労働基準法第64条の3（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第64条の3" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/66/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_66> ;
+    dcterms:title "労働基準法第66条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第66条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/67/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_67> ;
+    dcterms:title "労働基準法第67条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第67条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/68/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_68> ;
+    dcterms:title "労働基準法第68条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第68条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/9/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_9> ;
+    dcterms:title "労働基準法第9条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第9条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/17/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_17> ;
+    dcterms:title "労働基準法施行規則第17条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第17条" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/19/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_19> ;
+    dcterms:title "労働基準法施行規則第19条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第19条" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/19_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_19_2> ;
+    dcterms:title "労働基準法施行規則第19条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第19条の2" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/25_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_25_2> ;
+    dcterms:title "労働基準法施行規則第25条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第25条の2" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/6_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_6_2> ;
+    dcterms:title "労働基準法施行規則第6条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第6条の2" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/7_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_7_2> ;
+    dcterms:title "労働基準法施行規則第7条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第7条の2" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/law/334AC0000000137/3/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137?asof=2025-12-31&elm=MainProvision-Article_3> ;
+    dcterms:title "最低賃金法第3条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第3条" ;
+    wr:lawId "334AC0000000137" .
+
+<https://lod.tanabata-inst.com/work-rules/law/334AC0000000137/4/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137?asof=2025-12-31&elm=MainProvision-Article_4> ;
+    dcterms:title "最低賃金法第4条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第4条" ;
+    wr:lawId "334AC0000000137" .
+
+<https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/17/2026-10-01> a wr:LawProvision ;
+    dcterms:replaces <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/12/2025-12-31> ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/347AC0000000113?asof=2026-10-01&elm=MainProvision-Article_17> ;
+    dcterms:title "男女雇用機会均等法第17条（2026-10-01 時点）"@ja ;
+    wr:asOf "2026-10-01"^^xsd:date ;
+    wr:lawArticle "第17条" ;
+    wr:lawId "347AC0000000113" .
+
+<https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/18/2026-10-01> a wr:LawProvision ;
+    dcterms:replaces <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/13/2025-12-31> ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/347AC0000000113?asof=2026-10-01&elm=MainProvision-Article_18> ;
+    dcterms:title "男女雇用機会均等法第18条（2026-10-01 時点）"@ja ;
+    wr:asOf "2026-10-01"^^xsd:date ;
+    wr:lawArticle "第18条" ;
+    wr:lawId "347AC0000000113" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_16_2> ;
+    dcterms:title "育児・介護休業法第16条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第16条の2" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_5/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_16_5> ;
+    dcterms:title "育児・介護休業法第16条の5（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第16条の5" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_8/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_16_8> ;
+    dcterms:title "育児・介護休業法第16条の8（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第16条の8" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/23/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_23> ;
+    dcterms:title "育児・介護休業法第23条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第23条" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/9_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_9_2> ;
+    dcterms:title "育児・介護休業法第9条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第9条の2" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/416AC0000000063/100/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/416AC0000000063?asof=2025-12-31&elm=MainProvision-Article_100> ;
+    dcterms:title "裁判員の参加する刑事裁判に関する法律第100条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第100条" ;
+    wr:lawId "416AC0000000063" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c015> a skos:Concept ;
+    dcterms:identifier "c015" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c014> ;
+    skos:definition "就業番のうち、昼間の時間帯に就くもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "日勤"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c015-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c016> a skos:Concept ;
+    dcterms:identifier "c016" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c014> ;
+    skos:definition "就業番のうち、日勤と夜勤の間の時間帯に就くもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "準夜勤"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c016-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c025> a skos:Concept ;
+    dcterms:identifier "c025" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c023> ;
+    skos:definition "1年単位の変形労働時間制の対象期間のうち、特に業務が繁忙なものとして労使協定で定める期間"@ja ;
+    skos:hiddenLabel "特定期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "特定期間（変形労働時間制）"@ja ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c025-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c025-pref> ;
+    wr:broaderPartitive <https://lod.tanabata-inst.com/work-rules/term/c023> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_4/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c042> a skos:Concept ;
+    dcterms:identifier "c042" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c041> ;
+    skos:definition "週休2日制のうち、毎週2日の休日を置くもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "完全週休2日制"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c042-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c059> a skos:Concept ;
+    dcterms:identifier "c059" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c058> ;
+    skos:definition "産前産後の休業のうち、出産予定日の6週間（多胎妊娠では14週間）前から、請求によってとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "産前休業"@ja ;
+    skos:scopeNote "この語は本文にそのままの形では現れない。産後休業と対にするための補い。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c059-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/65/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c062> a skos:Concept ;
+    dcterms:identifier "c062" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、生理日の就業が著しく困難な女性労働者が請求してとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "生理休暇"@ja ;
+    skos:scopeNote "半日や時間の単位でもよい。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c062-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/68/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c072> a skos:Concept ;
+    dcterms:identifier "c072" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、本人の結婚、妻の出産、近親者の死亡のときに、申請によってとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "慶弔休暇"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c072-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c073> a skos:Concept ;
+    dcterms:identifier "c073" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、私的な負傷または疾病の療養のためにとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "病気休暇"@ja ;
+    skos:scopeNote "業務上の負傷・疾病による休業とは別。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c073-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c074> a skos:Concept ;
+    dcterms:identifier "c074" ;
+    skos:altLabel "裁判員休暇"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、労働者が裁判員・補充裁判員・裁判員候補者となった場合にとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "裁判員等のための休暇"@ja ;
+    skos:relatedMatch <http://id.ndl.go.jp/auth/ndlsh/00971127> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c074-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c074-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/7/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/416AC0000000063/100/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c075> a skos:Concept ;
+    dcterms:identifier "c075" ;
+    skos:altLabel "立候補休暇"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、労働者が国または地方公共団体の議会の議員の選挙の候補者となった場合に、選挙運動のためにとるもの"@ja ;
+    skos:historyNote "令和7年12月の版で加わった。"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "立候補のための休暇"@ja ;
+    skos:scopeNote "規程例の本文に名前はなく、解説がこの名で呼ぶ。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c075-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c075-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/7/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c076> a skos:Concept ;
+    dcterms:identifier "c076" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、ボランティア活動のためにとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "ボランティア休暇"@ja ;
+    skos:scopeNote "解説が例として名前を挙げるだけ。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c076-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c077> a skos:Concept ;
+    dcterms:identifier "c077" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、骨髄などの提供者となる労働者が、提供に必要な検査や入院のためにとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "ドナー休暇"@ja ;
+    skos:scopeNote "解説が例として名前を挙げるだけで、内容の説明はない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c077-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c078> a skos:Concept ;
+    dcterms:identifier "c078" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、犯罪被害による心身の治療の通院、事情聴取、裁判への出廷・傍聴などのためにとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "犯罪被害者等の被害回復のための休暇"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c078-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c079> a skos:Concept ;
+    dcterms:identifier "c079" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、更年期症状による体調不良などのためにとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "更年期症状による体調不良等のための休暇"@ja ;
+    skos:scopeNote "解説が例として名前を挙げるだけ。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c079-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c091> a skos:Concept ;
+    dcterms:identifier "c091" ;
+    skos:altLabel "日給制"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c088> ;
+    skos:definition "基本給のうち、1日の所定労働時間に対して額が決められるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "日給"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c091-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c091-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c092> a skos:Concept ;
+    dcterms:identifier "c092" ;
+    skos:altLabel "時給"@ja,
+        "時間給制"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c088> ;
+    skos:definition "基本給のうち、労働時間1時間を単位として額が決められるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時間給"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c092-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c092-2> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c092-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c095> a skos:Concept ;
+    dcterms:identifier "c095" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c094> ;
+    skos:definition "家族手当のうち、配偶者があることを条件に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "配偶者手当"@ja ;
+    skos:scopeNote "本規則の規程例にはない。解説が見直しの対象として取り上げる。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c095-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c096> a skos:Concept ;
+    dcterms:identifier "c096" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、通勤にかかる費用に対して支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "通勤手当"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c096-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c097> a skos:Concept ;
+    dcterms:identifier "c097" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、部長・課長・係長などの職位にある労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "役付手当"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c097-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c098> a skos:Concept ;
+    dcterms:identifier "c098" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、特定の資格を持ち、その職務に就く労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "技能・資格手当"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c098-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c099> a skos:Concept ;
+    dcterms:identifier "c099" ;
+    skos:altLabel "精皆勤手当"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、賃金計算期間の出勤成績に応じて支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "精勤手当"@ja ;
+    skos:scopeNote "解説（第23条）の「精皆勤手当」は皆勤手当も合わせた呼び名。ここへ導く。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c099-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c099-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c100> a skos:Concept ;
+    dcterms:identifier "c100" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、住宅に要する費用に応じて支給するもの"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00575156> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "住宅手当"@ja ;
+    skos:scopeNote "規程例にはない。割増賃金の算定基礎から除ける手当の一つ。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c100-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c102> a skos:Concept ;
+    dcterms:identifier "c102" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、労働者の子の教育費を補うために支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "子女教育手当"@ja ;
+    skos:scopeNote "規程例にはない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c102-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c103> a skos:Concept ;
+    dcterms:identifier "c103" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、特定の職務に就く労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "職務手当"@ja ;
+    skos:scopeNote "規程例にはない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c103-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c105> a skos:Concept ;
+    dcterms:identifier "c105" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、営業の職務に就く労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "営業手当"@ja ;
+    skos:scopeNote "規程例にはない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c105-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c127> a skos:Concept ;
+    dcterms:identifier "c127" ;
+    skos:altLabel "会社"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c126> ;
+    skos:definition "使用者のうち、事業を行う主体である個人または法人"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "事業主"@ja ;
+    skos:scopeNote "育児・介護休業法、男女雇用機会均等法の義務の名あて人。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c127-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c127-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c129> a skos:Concept ;
+    dcterms:identifier "c129" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c128> ;
+    skos:definition "労働者代表のうち、過半数で組織する労働組合がない事業場で、労働者の過半数を代表する者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "過半数代表者"@ja ;
+    skos:scopeNote "管理監督者はなれない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c129-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/6_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c130> a skos:Concept ;
+    dcterms:identifier "c130" ;
+    skos:altLabel "監督又は管理の地位にある者"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00569625> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c125> ;
+    skos:definition "労働者のうち、監督または管理の地位にあり、労働時間・休憩・休日の規定が適用されない者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "管理監督者"@ja ;
+    skos:scopeNote "社内の役職名としての管理職とは一致しない。深夜労働の規定は適用される。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c130-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c130-pref> ;
+    wr:everydaySense "課長・部長など、社内で管理職と呼ばれる人の全部"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/41/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c132> a skos:Concept ;
+    dcterms:identifier "c132" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c125> ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00572258> ;
+    skos:definition "労働者のうち、18歳未満の者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "年少者"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c132-pref> ;
+    wr:everydaySense "幼い子ども"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/60/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/61/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/24/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_24> ;
+    dcterms:title "労働基準法第24条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第24条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/40/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_40> ;
+    dcterms:title "労働基準法第40条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第40条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/61/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_61> ;
+    dcterms:title "労働基準法第61条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第61条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/7/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_7> ;
+    dcterms:title "労働基準法第7条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第7条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/12/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/347AC0000000113?asof=2025-12-31&elm=MainProvision-Article_12> ;
+    dcterms:title "男女雇用機会均等法第12条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第12条" ;
+    wr:lawId "347AC0000000113" .
+
+<https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/13/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/347AC0000000113?asof=2025-12-31&elm=MainProvision-Article_13> ;
+    dcterms:title "男女雇用機会均等法第13条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第13条" ;
+    wr:lawId "347AC0000000113" .
+
+<https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/403AC0000000076?asof=2025-12-31&elm=MainProvision-Article_2> ;
+    dcterms:title "育児・介護休業法第2条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第2条" ;
+    wr:lawId "403AC0000000076" .
+
+<https://lod.tanabata-inst.com/work-rules/law/404AC0000000090/2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/404AC0000000090?asof=2025-12-31&elm=MainProvision-Article_2> ;
+    dcterms:title "労働時間等設定改善法第2条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第2条" ;
+    wr:lawId "404AC0000000090" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c010> a skos:Concept ;
+    dcterms:identifier "c010" ;
+    skos:altLabel "勤務間インターバル"@ja ;
+    skos:definition "終業時刻から次の始業時刻までの間に、一定時間以上の休息時間を設ける制度"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "勤務間インターバル制度"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c009> ;
+    skos:scopeNote "事業主の努力義務（2019年4月1日から）。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c010-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c010-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/404AC0000000090/2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c013> a skos:Concept ;
+    dcterms:identifier "c013" ;
+    skos:definition "交替勤務によらず、決まった始業・終業時刻で働く勤務形態"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "一般勤務"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c012> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c013-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c018> a skos:Concept ;
+    dcterms:identifier "c018" ;
+    skos:altLabel "勤務割表"@ja ;
+    skos:definition "交替勤務で、各労働者がどの就業番に就くかを日ごとに示す表"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "シフト表"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c012> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c018-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c018-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c020> a skos:Concept ;
+    dcterms:identifier "c020" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c019> ;
+    skos:definition "変形労働時間制のうち、平均する期間を1か月以内とするもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "1か月単位の変形労働時間制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c022> ;
+    skos:scopeNote "労使協定または就業規則等で定める。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c020-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c026> a skos:Concept ;
+    dcterms:identifier "c026" ;
+    skos:definition "1週間の労働時間を40時間以内とする労働時間制度"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "週40時間労働制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c026-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c035> a skos:Concept ;
+    dcterms:identifier "c035" ;
+    skos:definition "限度時間を超えて労働させる労働者に対し、健康と福祉を確保するために使用者がとる措置"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "健康福祉確保措置"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c032> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c035-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/17/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c038> a skos:Concept ;
+    dcterms:identifier "c038" ;
+    skos:altLabel "法定外の休日"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c036> ;
+    skos:definition "休日のうち、法定休日に当たらないもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "法定外休日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c037> ;
+    skos:scopeNote "本文の形は「法定外の休日」。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c038-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c038-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c044> a skos:Concept ;
+    dcterms:identifier "c044" ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00572392> ;
+    skos:definition "国民の祝日に関する法律が定める日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "国民の祝日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c036> ;
+    skos:scopeNote "労働基準法は、祝日を休日にすることを求めていない。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c044-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c046> a skos:Concept ;
+    dcterms:identifier "c046" ;
+    skos:definition "期間を数え始める日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "起算日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c022> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c046-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c051> a skos:Concept ;
+    dcterms:identifier "c051" ;
+    skos:altLabel "時間単位の年次有給休暇"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:definition "年次有給休暇のうち、労使協定に基づき、1年に5日の範囲で時間を単位として与えるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時間単位年休"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c051-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c051-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c054> a skos:Concept ;
+    dcterms:identifier "c054" ;
+    skos:definition "労働者の請求した時季に年次有給休暇を与えると事業の正常な運営を妨げる場合に、使用者が他の時季に変更できる権利"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時季変更権"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c054-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c055> a skos:Concept ;
+    dcterms:identifier "c055" ;
+    skos:definition "年次有給休暇の権利が発生した日"@ja ;
+    skos:hiddenLabel "基準日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "基準日（年次有給休暇）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:scopeNote "雇入れ後6か月経過した日と、その後1年ごとの日。会社が統一した日を定めることもできる。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c055-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c055-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c056> a skos:Concept ;
+    dcterms:identifier "c056" ;
+    skos:altLabel "継続勤務期間"@ja ;
+    skos:definition "労働契約が存続し、労働者が継続して在籍している期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "勤続期間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:scopeNote "再雇用や雇用形態の変更があっても、実質的に続いていれば通算する。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c056-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c056-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c063> a skos:Concept ;
+    dcterms:identifier "c063" ;
+    skos:altLabel "母性健康管理措置"@ja ;
+    skos:definition "妊娠中または出産後1年以内の女性労働者の健康を守るために、事業主が、通院の時間の確保や勤務の軽減などを行う措置"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "母性健康管理の措置"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c131> ;
+    skos:relatedMatch <http://id.ndl.go.jp/auth/ndlsh/00560886> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c063-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c063-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/12/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/13/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/17/2026-10-01>,
+        <https://lod.tanabata-inst.com/work-rules/law/347AC0000000113/18/2026-10-01> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c069> a skos:Concept ;
+    dcterms:identifier "c069" ;
+    skos:altLabel "短時間勤務制度"@ja ;
+    skos:definition "育児または介護を行う労働者について、事業主が所定労働時間を短くする措置"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "所定労働時間の短縮措置"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c003> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c069-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c069-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/23/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c082> a skos:Concept ;
+    dcterms:identifier "c082" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:definition "休業のうち、会社側の都合により、所定労働日に労働者を就業させないもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "臨時休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c117> ;
+    skos:scopeNote "労働者の側の事情による休業とは別。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c082-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/26/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c083> a skos:Concept ;
+    dcterms:identifier "c083" ;
+    skos:definition "労働義務のある日に、休暇や休業によらず労働しないこと"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00575723> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "欠勤"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c083-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c086> a skos:Concept ;
+    dcterms:identifier "c086" ;
+    skos:definition "勤務時間の途中に、私用で事業場から外出すること"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "私用外出"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c086-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c089> a skos:Concept ;
+    dcterms:identifier "c089" ;
+    skos:altLabel "月給制"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c088> ;
+    skos:definition "基本給のうち、1か月の所定労働時間に対して額が決められているもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c090> ;
+    skos:prefLabel "月給"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c089-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c089-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c090> a skos:Concept ;
+    dcterms:identifier "c090" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c089> ;
+    skos:definition "月給を定めたうえで、欠勤した日数分の賃金を差し引く形の基本給"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "日給月給"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:scopeNote "本文は「月給制の一形態」と説明する。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c090-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c094> a skos:Concept ;
+    dcterms:identifier "c094" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00565284> ;
+    skos:definition "手当のうち、一定の家族を扶養している労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c095> ;
+    skos:prefLabel "家族手当"@ja ;
+    skos:scopeNote "配偶者手当の扱いは、解説が見直しを勧めている。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c094-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c106> a skos:Concept ;
+    dcterms:identifier "c106" ;
+    skos:altLabel "ボーナス"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:definition "賃金のうち、会社の業績や労働者の勤務成績などを考慮し、算定対象期間について支給日に支給するもの"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00572328> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賞与"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c107> ;
+    skos:scopeNote "設けることは法律上の義務ではない。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c106-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c106-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/11/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c107> a skos:Concept ;
+    dcterms:identifier "c107" ;
+    skos:definition "賞与の額を決めるもとになる期間"@ja ;
+    skos:hiddenLabel "算定対象期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "算定対象期間（賞与）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c106> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c107-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c107-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c108> a skos:Concept ;
+    dcterms:identifier "c108" ;
+    skos:definition "労働者の賃金の額を引き上げること"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "昇給"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c088> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c108-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c109> a skos:Concept ;
+    dcterms:identifier "c109" ;
+    skos:altLabel "最低賃金"@ja ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00570035> ;
+    skos:definition "使用者が支払わなければならない賃金の下限として、最低賃金法に基づいて定められる額"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "最低賃金額"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c109-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c109-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/334AC0000000137/3/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/334AC0000000137/4/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c111> a skos:Concept ;
+    dcterms:identifier "c111" ;
+    skos:altLabel "時間外労働の割増賃金"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c110> ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00573603> ;
+    skos:definition "割増賃金のうち、時間外労働に対して支払うもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時間外労働割増賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c027> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c111-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c111-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c112> a skos:Concept ;
+    dcterms:identifier "c112" ;
+    skos:altLabel "休日労働の割増賃金"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c110> ;
+    skos:definition "割増賃金のうち、休日労働に対して支払うもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "休日労働割増賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c029> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c112-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c112-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c113> a skos:Concept ;
+    dcterms:identifier "c113" ;
+    skos:altLabel "深夜労働の割増賃金"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c110> ;
+    skos:definition "割増賃金のうち、深夜労働に対して支払うもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "深夜労働割増賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c030> ;
+    skos:scopeNote "時間外労働や休日労働が深夜に及べば重ねて支払う。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c113-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c113-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c118> a skos:Concept ;
+    dcterms:identifier "c118" ;
+    skos:altLabel "賃金の計算期間"@ja ;
+    skos:definition "賃金締切日によって区切られた、賃金を計算する単位となる期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金計算期間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c119> ;
+    skos:scopeNote "平均賃金の「3か月」とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c118-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c118-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c120> a skos:Concept ;
+    dcterms:identifier "c120" ;
+    skos:altLabel "支払日"@ja ;
+    skos:definition "賃金計算期間の賃金を支払う日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金支払日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c119> ;
+    skos:scopeNote "毎月1回以上、一定の日を定める。賞与の支給日とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c120-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c120-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/24/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c123> a skos:Concept ;
+    dcterms:identifier "c123" ;
+    skos:definition "労働者の同意を得て、厚生労働大臣の指定を受けた資金移動業者の口座へ資金を移動する方法で賃金を支払うこと"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金のデジタル払い"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c123-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/7_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c124> a skos:Concept ;
+    dcterms:identifier "c124" ;
+    skos:altLabel "非常時払"@ja ;
+    skos:definition "出産、疾病、災害などの場合に、労働者の請求により、支払日の前に、すでに行われた労働に対する賃金を支払うこと"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金の非常時払い"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c124-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c124-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/25/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c133> a skos:Concept ;
+    dcterms:identifier "c133" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c125> ;
+    skos:definition "労働者のうち、週の所定労働時間が30時間未満で、週の所定労働日数が4日以下または年間216日以下の者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "所定労働日数が少ない者"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:scopeNote "年次有給休暇の日数が、所定労働日数に比例して少なくなる。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c133-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c134> a skos:Concept ;
+    dcterms:identifier "c134" ;
+    skos:definition "商業、映画・演劇業、保健衛生業、接客娯楽業のうち、労働者10人未満で、1週44時間まで労働させることができる事業場"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "特例措置対象事業場"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002> ;
+    skos:scopeNote "映画の製作の事業は除く。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c134-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/40/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/25_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/11/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_11> ;
+    dcterms:title "労働基準法第11条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第11条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/26/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_26> ;
+    dcterms:title "労働基準法第26条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第26条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_2/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_32_2> ;
+    dcterms:title "労働基準法第32条の2（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第32条の2" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/35/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_35> ;
+    dcterms:title "労働基準法第35条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第35条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322M40000100023?asof=2025-12-31&elm=MainProvision-Article_21> ;
+    dcterms:title "労働基準法施行規則第21条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第21条" ;
+    wr:lawId "322M40000100023" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c007> a skos:Concept ;
+    dcterms:identifier "c007" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00569633> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c001> ;
+    skos:definition "労働時間のうち、使用者の指示があれば即時に業務に就くことを求められて待機している時間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "手待ち時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c008> ;
+    skos:scopeNote "休憩時間ではない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c007-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c008> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c017> a skos:Concept ;
+    dcterms:identifier "c017" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c014> ;
+    skos:definition "就業番のうち、夜間の時間帯に就くもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "夜勤"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c030> ;
+    skos:scopeNote "時刻で決まる深夜労働（午後10時から午前5時まで）とは別の概念。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c017-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c030> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c021> a skos:Concept ;
+    dcterms:identifier "c021" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c019> ;
+    skos:definition "変形労働時間制のうち、平均する期間を1か月を超え1年以内とし、労使協定によって定めるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "1年単位の変形労働時間制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c023>,
+        <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c021-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_4/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c028> a skos:Concept ;
+    dcterms:identifier "c028" ;
+    skos:altLabel "所定労働時間外労働"@ja,
+        "残業"@ja ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00574575> ;
+    skos:definition "労働のうち、所定労働時間を超えて行われるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c027> ;
+    skos:prefLabel "所定外労働"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c003> ;
+    skos:scopeNote "法定労働時間を超えた分は時間外労働でもある。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c028-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c028-2> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c028-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_8/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c032> a skos:Concept ;
+    dcterms:identifier "c032" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c031> ;
+    skos:definition "三六協定の定めのうち、臨時的に限度時間を超えて労働させる場合について置く条項"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "特別条項"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c033>,
+        <https://lod.tanabata-inst.com/work-rules/term/c035> ;
+    skos:scopeNote "本文では「特別条項付き三六協定」の形で現れる。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c032-pref> ;
+    wr:broaderPartitive <https://lod.tanabata-inst.com/work-rules/term/c031> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c034> a skos:Concept ;
+    dcterms:identifier "c034" ;
+    skos:definition "時間外労働と休日労働の時間に法律で上限を設ける規制"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時間外労働の上限規制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c027>,
+        <https://lod.tanabata-inst.com/work-rules/term/c033> ;
+    skos:scopeNote "建設業・自動車運転・医師には特例、研究開発業務には適用除外がある。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c034-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c043> a skos:Concept ;
+    dcterms:identifier "c043" ;
+    skos:definition "1週間に1日の休日を置く制度"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "週休1日制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c041> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c043-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c045> a skos:Concept ;
+    dcterms:identifier "c045" ;
+    skos:altLabel "出勤日"@ja,
+        "労働日"@ja,
+        "勤務日"@ja ;
+    skos:definition "会社が就業規則等で定めた、労働者が労働義務を負う日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "所定労働日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c057> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c045-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c045-2>,
+        <https://lod.tanabata-inst.com/work-rules/label/c045-3> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c045-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c057> a skos:Concept ;
+    dcterms:identifier "c057" ;
+    skos:definition "全労働日のうち、出勤した日と出勤したものとして扱う日の割合"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "出勤率"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c045>,
+        <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    skos:scopeNote "年次有給休暇の付与の条件（8割以上）に使う。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c057-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c060> a skos:Concept ;
+    dcterms:identifier "c060" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c058> ;
+    skos:definition "産前産後の休業のうち、出産後8週間のもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "産後休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c065> ;
+    skos:scopeNote "産後6週間を過ぎ、本人が請求し、医師が支障ないと認めた業務には就ける。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c060-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c065> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/65/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c065> a skos:Concept ;
+    dcterms:identifier "c065" ;
+    skos:altLabel "産後パパ育休"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00575713> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c064> ;
+    skos:definition "育児休業のうち、子の出生後8週間以内の期間にとる、通算4週間以内のもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "出生時育児休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c060> ;
+    skos:scopeNote "産後休業とは別。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c065-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c065-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/9_2/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c060> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c066> a skos:Concept ;
+    dcterms:identifier "c066" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:definition "休業のうち、労働者が育児・介護休業法に基づき、要介護状態にある対象家族を介護するためにするもの"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00577530> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "介護休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c068> ;
+    skos:scopeNote "年5日（2人以上は10日）の介護休暇とは別。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c066-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/2/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c068> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c067> a skos:Concept ;
+    dcterms:identifier "c067" ;
+    skos:altLabel "子の看護休暇"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、小学校第3学年修了前の子の世話や行事への参加などのために、育児・介護休業法に基づいて年5日（2人以上は10日）を限度にとるもの"@ja ;
+    skos:historyNote "令和5年7月の版までは「子の看護休暇」。現行の版も、目次だけは旧い名のまま。"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "子の看護等休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c064> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c067-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c067-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_2/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c064> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c068> a skos:Concept ;
+    dcterms:identifier "c068" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、要介護状態にある対象家族の世話のために、育児・介護休業法に基づいて年5日（2人以上は10日）を限度にとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "介護休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c066> ;
+    skos:scopeNote "長い期間の介護休業とは別。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c068-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/16_5/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c066> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c070> a skos:Concept ;
+    dcterms:identifier "c070" ;
+    skos:altLabel "不妊治療のための休暇"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c049> ;
+    skos:definition "特別休暇のうち、不妊治療のために、年間の日数を限ってとるもの"@ja ;
+    skos:historyNote "令和4年11月の版で加わった。"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "不妊治療休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c071> ;
+    skos:scopeNote "同じ条の、最長1年の不妊治療のための休業は含まない。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c070-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c070-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c071> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c071> a skos:Concept ;
+    dcterms:identifier "c071" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:definition "休業のうち、不妊治療のために、最長1年間を限度にとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "不妊治療のための休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c070> ;
+    skos:scopeNote "条の見出しは「不妊治療休暇」だが、日数を限る休暇とは別の制度として書かれている。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c071-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c070> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c081> a skos:Concept ;
+    dcterms:identifier "c081" ;
+    skos:definition "代替休暇を取得しなかった場合と取得した場合の割増賃金率の差に当たる率"@ja ;
+    skos:hiddenLabel "換算率"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "換算率（代替休暇）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c080>,
+        <https://lod.tanabata-inst.com/work-rules/term/c114> ;
+    skos:scopeNote "60時間を超えた時間数に掛けて、代替休暇の時間数を出す。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c081-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c081-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/19_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c084> a skos:Concept ;
+    dcterms:identifier "c084" ;
+    skos:definition "始業時刻に遅れて就業すること"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "遅刻"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c005>,
+        <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c084-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c085> a skos:Concept ;
+    dcterms:identifier "c085" ;
+    skos:definition "終業時刻より前に勤務を終えること"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "早退"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c006>,
+        <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c085-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c101> a skos:Concept ;
+    dcterms:identifier "c101" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、勤務の都合で扶養する家族と別居する労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "別居手当"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c104> ;
+    skos:scopeNote "規程例にはない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c101-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c104> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c104> a skos:Concept ;
+    dcterms:identifier "c104" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c093> ;
+    skos:definition "手当のうち、転勤などのため家族と離れて単身で生活する労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "単身赴任手当"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c101> ;
+    skos:scopeNote "規程例にはない。別居手当と重なるが、本文は別々に挙げる。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c104-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c101> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c114> a skos:Concept ;
+    dcterms:identifier "c114" ;
+    skos:altLabel "割増率"@ja ;
+    skos:definition "割増賃金を計算するときに、通常の賃金に加える割合"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "割増賃金率"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c081>,
+        <https://lod.tanabata-inst.com/work-rules/term/c110> ;
+    skos:scopeNote "法定の下限と、会社が定める率がある。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c114-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c114-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c119> a skos:Concept ;
+    dcterms:identifier "c119" ;
+    skos:altLabel "賃金計算締切日"@ja ;
+    skos:definition "賃金計算期間の最後の日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金締切日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c118>,
+        <https://lod.tanabata-inst.com/work-rules/term/c120> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c119-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c119-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c128> a skos:Concept ;
+    dcterms:identifier "c128" ;
+    skos:definition "事業場の労働者の過半数で組織する労働組合、それがない場合は過半数代表者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c129> ;
+    skos:prefLabel "労働者代表"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c128-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c131> a skos:Concept ;
+    dcterms:identifier "c131" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c125> ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00568519> ;
+    skos:definition "労働者のうち、妊娠中の女性と産後1年を経過しない女性"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "妊産婦"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c058>,
+        <https://lod.tanabata-inst.com/work-rules/term/c063> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c131-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/64_3/2025-12-31> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/66/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c136> a skos:Concept ;
+    dcterms:identifier "c136" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c036> ;
+    skos:definition "休日のうち、会社が就業規則等で定めたもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "所定休日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c037> ;
+    skos:scopeNote "会社が定めた休日の全体を指し、法定休日に当たる日も含む。法定休日でない休日だけを指すときは法定外休日を使う。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c136-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c037> ;
+    wr:everydaySense "実務では、会社の休日のうち法定休日でないもの。ここでいう法定外休日"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_32> ;
+    dcterms:title "労働基準法第32条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第32条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_4/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_32_4> ;
+    dcterms:title "労働基準法第32条の4（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第32条の4" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/65/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_65> ;
+    dcterms:title "労働基準法第65条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第65条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c001> a skos:Concept ;
+    dcterms:identifier "c001" ;
+    skos:altLabel "実労働時間"@ja ;
+    skos:definition "労働者が使用者の指揮命令の下に置かれている時間"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00569633> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c003>,
+        <https://lod.tanabata-inst.com/work-rules/term/c007> ;
+    skos:prefLabel "労働時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002> ;
+    skos:scopeNote "休憩時間は含まない。待機していても労働から離れることが保障されていない手待ち時間は含む。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c001-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c001-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c004> a skos:Concept ;
+    dcterms:identifier "c004" ;
+    skos:altLabel "1か月平均所定労働時間数"@ja ;
+    skos:definition "1年間の所定労働時間の合計を12で割って、1か月当たりにした時間数"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "1か月の平均所定労働時間数"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c003>,
+        <https://lod.tanabata-inst.com/work-rules/term/c110>,
+        <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:scopeNote "割増賃金と、欠勤等の控除の1時間当たりの額の計算に使う。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c004-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c004-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/19/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c005> a skos:Concept ;
+    dcterms:identifier "c005" ;
+    skos:definition "所定労働時間が始まる時刻"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "始業時刻"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c003>,
+        <https://lod.tanabata-inst.com/work-rules/term/c006>,
+        <https://lod.tanabata-inst.com/work-rules/term/c084> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c005-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c006> a skos:Concept ;
+    dcterms:identifier "c006" ;
+    skos:altLabel "終業の時刻"@ja ;
+    skos:definition "所定労働時間が終わる時刻"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "終業時刻"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c003>,
+        <https://lod.tanabata-inst.com/work-rules/term/c005>,
+        <https://lod.tanabata-inst.com/work-rules/term/c085> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c006-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c006-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c012> a skos:Concept ;
+    dcterms:identifier "c012" ;
+    skos:altLabel "交替制"@ja ;
+    skos:definition "複数の就業番を設け、労働者が交替で就く勤務形態"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00566778> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "交替勤務"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c013>,
+        <https://lod.tanabata-inst.com/work-rules/term/c014>,
+        <https://lod.tanabata-inst.com/work-rules/term/c018> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c012-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c012-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c019> a skos:Concept ;
+    dcterms:identifier "c019" ;
+    skos:definition "一定期間を平均して1週間当たりの労働時間が法定労働時間を超えないことを条件に、特定の日や週に法定労働時間を超えて労働させることができる労働時間制度"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c020>,
+        <https://lod.tanabata-inst.com/work-rules/term/c021> ;
+    skos:prefLabel "変形労働時間制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002> ;
+    skos:relatedMatch <http://id.ndl.go.jp/auth/ndlsh/00569633> ;
+    skos:scopeNote "本規則が規程例を置くのは1か月単位と1年単位の2つ。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c019-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_2/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_4/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c024> a skos:Concept ;
+    dcterms:identifier "c024" ;
+    skos:definition "三六協定によって時間外労働・休日労働をさせることができる、1年間の期間"@ja ;
+    skos:hiddenLabel "対象期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "対象期間（三六協定）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c023>,
+        <https://lod.tanabata-inst.com/work-rules/term/c031> ;
+    skos:scopeNote "変形労働時間制の対象期間とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c024-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c024-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c023> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c030> a skos:Concept ;
+    dcterms:identifier "c030" ;
+    skos:altLabel "深夜業"@ja ;
+    skos:definition "労働のうち、午後10時から午前5時までの間に行われるもの"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00577052> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "深夜労働"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c017>,
+        <https://lod.tanabata-inst.com/work-rules/term/c113> ;
+    skos:scopeNote "就業番の名である夜勤とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c030-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c030-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c017> ;
+    wr:everydaySense "時刻をはっきり決めずに、夜遅くの仕事全般"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/61/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c033> a skos:Concept ;
+    dcterms:identifier "c033" ;
+    skos:definition "三六協定で定めることができる時間外労働の、原則の上限の時間（1か月45時間、1年360時間）"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "限度時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c027>,
+        <https://lod.tanabata-inst.com/work-rules/term/c032>,
+        <https://lod.tanabata-inst.com/work-rules/term/c034> ;
+    skos:scopeNote "対象期間が3か月を超える1年単位の変形労働時間制では1か月42時間、1年320時間。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c033-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c041> a skos:Concept ;
+    dcterms:identifier "c041" ;
+    skos:definition "1週間に2日の休日を置く制度"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c042> ;
+    skos:prefLabel "週休2日制"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c043> ;
+    skos:relatedMatch <http://id.ndl.go.jp/auth/ndlsh/00569633> ;
+    skos:scopeNote "本規則では、隔週や月2～4回だけ週2日とする形も含めて使う。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c041-pref> ;
+    wr:everydaySense "毎週必ず2日休めること。ここでいう完全週休2日制"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c053> a skos:Concept ;
+    dcterms:identifier "c053" ;
+    skos:altLabel "時季指定"@ja ;
+    skos:definition "年10日以上の年次有給休暇が付与される労働者に対し、使用者が、うち5日について時季を定めて取得させること"@ja ;
+    skos:historyNote "本規則では平成31年3月の版で第22条第5項（現行の第23条第5項）として加わった。"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "使用者による時季指定"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050>,
+        <https://lod.tanabata-inst.com/work-rules/term/c052> ;
+    skos:scopeNote "労働者が時季を請求することは含まない。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c053-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c053-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c052> ;
+    wr:everydaySense "労働者が、休みをとる日を自分で指定すること"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c058> a skos:Concept ;
+    dcterms:identifier "c058" ;
+    skos:altLabel "産休"@ja,
+        "産前産後休業"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:definition "休業のうち、出産の前後の女性労働者がとるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c059>,
+        <https://lod.tanabata-inst.com/work-rules/term/c060> ;
+    skos:prefLabel "産前産後の休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c131> ;
+    skos:scopeNote "産前は本人の請求による。産後は就業させない。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c058-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c058-2> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c058-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/65/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c117> a skos:Concept ;
+    dcterms:identifier "c117" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00573053> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:definition "使用者の責に帰すべき事由による休業の期間中、労働者に支払う、平均賃金の6割以上の賃金"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "休業手当"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c082>,
+        <https://lod.tanabata-inst.com/work-rules/term/c093>,
+        <https://lod.tanabata-inst.com/work-rules/term/c116> ;
+    skos:scopeNote "第33条の図の手当には含めない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c117-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/26/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c121> a skos:Concept ;
+    dcterms:identifier "c121" ;
+    skos:altLabel "賃金からの控除"@ja ;
+    skos:definition "支払う賃金から、税、社会保険料、労使協定で定めたものなどを差し引くこと"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "賃金控除"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c087>,
+        <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    skos:scopeNote "欠勤等の分を引く欠勤控除とは別。本文は「賃金から控除する」と動詞で書く。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c121-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c121-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c122> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/24/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c126> a skos:Concept ;
+    dcterms:identifier "c126" ;
+    skos:definition "事業主、事業の経営担当者、その他、労働者に関する事項について事業主のために行為をするすべての者"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00576220> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c127> ;
+    skos:prefLabel "使用者"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c125>,
+        <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    skos:scopeNote "規程例の「会社」は事業主に当たる。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c126-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/10/2025-12-31> ;
+    wr:everydaySense "物やサービスを使う人"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c009> a skos:Concept ;
+    dcterms:identifier "c009" ;
+    skos:altLabel "インターバル時間"@ja ;
+    skos:definition "1日の勤務が終わってから次の勤務が始まるまでに置かれる、継続した時間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "休息時間（勤務間インターバル）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c008>,
+        <https://lod.tanabata-inst.com/work-rules/term/c010>,
+        <https://lod.tanabata-inst.com/work-rules/term/c011> ;
+    skos:scopeNote "労働時間の途中に置く休憩時間とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c009-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c009-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c008> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/404AC0000000090/2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c014> a skos:Concept ;
+    dcterms:identifier "c014" ;
+    skos:altLabel "番方"@ja ;
+    skos:definition "交替勤務で、労働者を割り当てる単位となる勤務の時間帯"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c015>,
+        <https://lod.tanabata-inst.com/work-rules/term/c016>,
+        <https://lod.tanabata-inst.com/work-rules/term/c017> ;
+    skos:prefLabel "就業番"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c012> ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c014-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c014-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c022> a skos:Concept ;
+    dcterms:identifier "c022" ;
+    skos:definition "1か月単位の変形労働時間制で、労働時間を平均する1か月以内の期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "変形期間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c020>,
+        <https://lod.tanabata-inst.com/work-rules/term/c023>,
+        <https://lod.tanabata-inst.com/work-rules/term/c046> ;
+    skos:scopeNote "1年単位では「対象期間（変形労働時間制）」という。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c022-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c023> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_2/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c029> a skos:Concept ;
+    dcterms:identifier "c029" ;
+    skos:definition "労働のうち、法定休日に行われるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "休日労働"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c031>,
+        <https://lod.tanabata-inst.com/work-rules/term/c037>,
+        <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c112> ;
+    skos:scopeNote "法定外休日の労働は含まない（法定労働時間を超えれば時間外労働になる）。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c029-pref> ;
+    wr:everydaySense "会社が休みの日の仕事の全部。法定休日でない日の分も含む"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c037> a skos:Concept ;
+    dcterms:identifier "c037" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c036> ;
+    skos:definition "休日のうち、労働基準法が与えることを義務づける、週1回または4週4日のもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "法定休日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c029>,
+        <https://lod.tanabata-inst.com/work-rules/term/c038>,
+        <https://lod.tanabata-inst.com/work-rules/term/c136> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c037-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c136> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/35/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c039> a skos:Concept ;
+    dcterms:identifier "c039" ;
+    skos:altLabel "休日の振替"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c036> ;
+    skos:definition "休日のうち、あらかじめ他の勤務日と振り替えることによって休日となった日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "振替休日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    skos:scopeNote "事前の振替なので、元の休日の労働は休日労働にならない。事後に与える代休とは別。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c039-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c039-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    wr:everydaySense "後から代わりにとる代休も含む。祝日が日曜日に重なったときの翌日の休みも指す"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/35/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c052> a skos:Concept ;
+    dcterms:identifier "c052" ;
+    skos:altLabel "年次有給休暇の計画的付与"@ja ;
+    skos:definition "年次有給休暇の付与のうち、5日を超える部分について、労使協定で時季を定めて行うもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "計画的付与"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050>,
+        <https://lod.tanabata-inst.com/work-rules/term/c053>,
+        <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    skos:scopeNote "時間単位年休には適用できない。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c052-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c052-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c053> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c061> a skos:Concept ;
+    dcterms:identifier "c061" ;
+    skos:definition "1歳に満たない子を養育する女性労働者が、休憩時間とは別に、請求によって1日2回各30分とることができる時間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "育児時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c008>,
+        <https://lod.tanabata-inst.com/work-rules/term/c064> ;
+    skos:scopeNote "休憩時間・育児休業とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c061-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c008>,
+        <https://lod.tanabata-inst.com/work-rules/term/c064> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/67/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c088> a skos:Concept ;
+    dcterms:identifier "c088" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00573053> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:definition "賃金のうち、職務内容、技能、勤務成績、年齢などを考慮して労働者ごとに決められ、手当や割増賃金の土台となるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c089>,
+        <https://lod.tanabata-inst.com/work-rules/term/c091>,
+        <https://lod.tanabata-inst.com/work-rules/term/c092> ;
+    skos:prefLabel "基本給"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c108> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c088-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c116> a skos:Concept ;
+    dcterms:identifier "c116" ;
+    skos:definition "算定すべき事由の発生した日の前3か月間に労働者に支払われた賃金の総額を、その期間の総日数で割った金額"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "平均賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c087>,
+        <https://lod.tanabata-inst.com/work-rules/term/c115>,
+        <https://lod.tanabata-inst.com/work-rules/term/c117> ;
+    skos:scopeNote "世の中の賃金の平均（統計）ではない。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c116-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/12/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c115> ;
+    wr:everydaySense "世の中や会社の賃金を平均した額"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c011> a skos:Concept ;
+    dcterms:identifier "c011" ;
+    skos:definition "勤務間インターバルを確保できなかった医師に、代わりに与える休息"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "代償休息"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c009>,
+        <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    skos:scopeNote "医療法の用語。本規則は名前を挙げるだけで、代休・代替休暇とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c011-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c031> a skos:Concept ;
+    dcterms:identifier "c031" ;
+    skos:altLabel "36協定"@ja,
+        "時間外・休日労働に関する協定"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    skos:definition "労使協定のうち、労働基準法第36条に基づき、時間外労働と休日労働をさせるために結ぶもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c032> ;
+    skos:prefLabel "三六協定"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c024>,
+        <https://lod.tanabata-inst.com/work-rules/term/c027>,
+        <https://lod.tanabata-inst.com/work-rules/term/c029> ;
+    skos:scopeNote "労働基準監督署長への届出が要る。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c031-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c031-2> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c031-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c064> a skos:Concept ;
+    dcterms:identifier "c064" ;
+    skos:altLabel "育休"@ja ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:definition "休業のうち、労働者が育児・介護休業法に基づき、子を養育するためにするもの"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00575713> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c065> ;
+    skos:prefLabel "育児休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c061>,
+        <https://lod.tanabata-inst.com/work-rules/term/c067> ;
+    skos:scopeNote "出生時育児休業を含む。法律の第5条から第9条までは出生時育児休業を除いて使う。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c064-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c064-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/403AC0000000076/2/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c061>,
+        <https://lod.tanabata-inst.com/work-rules/term/c067> ;
+    wr:everydaySense "産後休業や会社独自の育児休暇も含めた、子育てのための休み全般"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c115> a skos:Concept ;
+    dcterms:identifier "c115" ;
+    skos:altLabel "所定労働時間労働した場合に支払われる通常の賃金"@ja ;
+    skos:definition "所定労働時間労働した場合に支払われる賃金の額"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "通常の賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c050>,
+        <https://lod.tanabata-inst.com/work-rules/term/c087>,
+        <https://lod.tanabata-inst.com/work-rules/term/c110>,
+        <https://lod.tanabata-inst.com/work-rules/term/c116> ;
+    skos:scopeNote "年次有給休暇の期間に支払う賃金の3つの方法の一つ。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c115-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c115-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c116> ;
+    wr:everydaySense "いつももらっている給料"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c125> a skos:Concept ;
+    dcterms:identifier "c125" ;
+    skos:altLabel "従業員"@ja ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00569625> ;
+    skos:definition "事業または事務所に使用され、賃金を支払われる者"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c130>,
+        <https://lod.tanabata-inst.com/work-rules/term/c131>,
+        <https://lod.tanabata-inst.com/work-rules/term/c132>,
+        <https://lod.tanabata-inst.com/work-rules/term/c133> ;
+    skos:prefLabel "労働者"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c126> ;
+    skos:scopeNote "第22条の規程例だけが「従業員」と書く。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c125-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c125-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/9/2025-12-31> ;
+    wr:everydaySense "工場や現場で体を使って働く人"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c008> a skos:Concept ;
+    dcterms:identifier "c008" ;
+    skos:altLabel "休憩"@ja ;
+    skos:definition "労働時間の途中に置かれ、労働者が労働から離れて自由に利用できる時間"@ja ;
+    skos:exactMatch <http://id.ndl.go.jp/auth/ndlsh/00576012> ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "休憩時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c007>,
+        <https://lod.tanabata-inst.com/work-rules/term/c009>,
+        <https://lod.tanabata-inst.com/work-rules/term/c061> ;
+    skos:scopeNote "勤務と勤務の間に置く休息時間、労働義務のない日である休日とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c008-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c008-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c007>,
+        <https://lod.tanabata-inst.com/work-rules/term/c009>,
+        <https://lod.tanabata-inst.com/work-rules/term/c061> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/34/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c027> a skos:Concept ;
+    dcterms:identifier "c027" ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c028> ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00574575> ;
+    skos:definition "労働のうち、法定労働時間を超えて行われるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "時間外労働"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002>,
+        <https://lod.tanabata-inst.com/work-rules/term/c031>,
+        <https://lod.tanabata-inst.com/work-rules/term/c033>,
+        <https://lod.tanabata-inst.com/work-rules/term/c034>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080>,
+        <https://lod.tanabata-inst.com/work-rules/term/c111> ;
+    skos:scopeNote "所定労働時間を超えても法定労働時間以内の労働（所定外労働の一部）は含まない。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c027-pref> ;
+    wr:everydaySense "定時を過ぎた仕事の全部。法定労働時間以内の分も含む"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_89> ;
+    dcterms:title "労働基準法第89条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第89条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c002> a skos:Concept ;
+    dcterms:identifier "c002" ;
+    skos:definition "労働基準法が、労働時間の上限として定める時間の長さ（原則は1週40時間、1日8時間）"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "法定労働時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c001>,
+        <https://lod.tanabata-inst.com/work-rules/term/c003>,
+        <https://lod.tanabata-inst.com/work-rules/term/c019>,
+        <https://lod.tanabata-inst.com/work-rules/term/c026>,
+        <https://lod.tanabata-inst.com/work-rules/term/c027>,
+        <https://lod.tanabata-inst.com/work-rules/term/c134> ;
+    skos:scopeNote "特例措置対象事業場では1週44時間。会社が定める所定労働時間とは別の概念。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c002-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c003> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/40/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c003> a skos:Concept ;
+    dcterms:identifier "c003" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00569633> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c001> ;
+    skos:definition "労働時間のうち、会社が就業規則等で定めた、労働者が働くべき労働時間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "所定労働時間"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c002>,
+        <https://lod.tanabata-inst.com/work-rules/term/c004>,
+        <https://lod.tanabata-inst.com/work-rules/term/c005>,
+        <https://lod.tanabata-inst.com/work-rules/term/c006>,
+        <https://lod.tanabata-inst.com/work-rules/term/c028>,
+        <https://lod.tanabata-inst.com/work-rules/term/c069> ;
+    skos:scopeNote "法定労働時間と同じか、それより短い。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c003-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c002> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c023> a skos:Concept ;
+    dcterms:identifier "c023" ;
+    skos:definition "1年単位の変形労働時間制で、労働時間を平均する1か月を超え1年以内の期間"@ja ;
+    skos:hiddenLabel "対象期間"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c025> ;
+    skos:prefLabel "対象期間（変形労働時間制）"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c021>,
+        <https://lod.tanabata-inst.com/work-rules/term/c022>,
+        <https://lod.tanabata-inst.com/work-rules/term/c024> ;
+    skos:scopeNote "三六協定の対象期間とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:hiddenLabel <https://lod.tanabata-inst.com/work-rules/label/c023-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c023-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/32_4/2025-12-31> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c022>,
+        <https://lod.tanabata-inst.com/work-rules/term/c024> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c040> a skos:Concept ;
+    dcterms:identifier "c040" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:definition "休日労働をさせた後に、その代わりとして、以後の勤務日の労働義務を免除して与える休み"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "代休"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c011>,
+        <https://lod.tanabata-inst.com/work-rules/term/c029>,
+        <https://lod.tanabata-inst.com/work-rules/term/c039>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    skos:scopeNote "休日労働の割増賃金の支払はなくならない。振替休日・代替休暇とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c040-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c011>,
+        <https://lod.tanabata-inst.com/work-rules/term/c039>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    wr:everydaySense "前もって日を入れ替える振替休日も含む"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c048> a skos:Concept ;
+    dcterms:identifier "c048" ;
+    skos:definition "労働義務のある労働者が、一定の期間について就業しないこと"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c058>,
+        <https://lod.tanabata-inst.com/work-rules/term/c064>,
+        <https://lod.tanabata-inst.com/work-rules/term/c066>,
+        <https://lod.tanabata-inst.com/work-rules/term/c071>,
+        <https://lod.tanabata-inst.com/work-rules/term/c082> ;
+    skos:prefLabel "休業"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:scopeNote "労働者の側の事情によるもの（産前産後、育児、介護など）と、使用者の都合によるもの（臨時休業）の両方を含む。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c048-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    wr:everydaySense "店や会社が営業を休むこと"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/26/2025-12-31>,
+        <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/65/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c110> a skos:Concept ;
+    dcterms:identifier "c110" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00573053> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:definition "賃金のうち、時間外労働・休日労働・深夜労働に対し、通常の賃金に一定の率を加えて支払うもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c111>,
+        <https://lod.tanabata-inst.com/work-rules/term/c112>,
+        <https://lod.tanabata-inst.com/work-rules/term/c113> ;
+    skos:prefLabel "割増賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c004>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080>,
+        <https://lod.tanabata-inst.com/work-rules/term/c114>,
+        <https://lod.tanabata-inst.com/work-rules/term/c115> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c110-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c135> a skos:Concept ;
+    dcterms:identifier "c135" ;
+    skos:altLabel "労働者代表との書面による協定"@ja ;
+    skos:definition "使用者と労働者代表が書面で結ぶ協定"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c031> ;
+    skos:prefLabel "労使協定"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c021>,
+        <https://lod.tanabata-inst.com/work-rules/term/c051>,
+        <https://lod.tanabata-inst.com/work-rules/term/c052>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080>,
+        <https://lod.tanabata-inst.com/work-rules/term/c126>,
+        <https://lod.tanabata-inst.com/work-rules/term/c128> ;
+    skos:scopeNote "労働協約（労働組合との協約）とは別。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c135-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c135-pref> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/36/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_36> ;
+    dcterms:title "労働基準法第36条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第36条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c122> a skos:Concept ;
+    dcterms:identifier "c122" ;
+    skos:altLabel "賃金の減額"@ja ;
+    skos:definition "欠勤、遅刻、早退、私用外出によって労働しなかった日や時間の分の賃金を、基本給から差し引くこと"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "欠勤控除"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c004>,
+        <https://lod.tanabata-inst.com/work-rules/term/c083>,
+        <https://lod.tanabata-inst.com/work-rules/term/c084>,
+        <https://lod.tanabata-inst.com/work-rules/term/c085>,
+        <https://lod.tanabata-inst.com/work-rules/term/c086>,
+        <https://lod.tanabata-inst.com/work-rules/term/c090>,
+        <https://lod.tanabata-inst.com/work-rules/term/c121> ;
+    skos:scopeNote "税や保険料を引く賃金控除とは別。本文は「賃金を控除する」「減額する」と動詞で書く。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c122-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c122-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c121> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c049> a skos:Concept ;
+    dcterms:identifier "c049" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、法律で義務づけられておらず、企業が任意に設けるもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c070>,
+        <https://lod.tanabata-inst.com/work-rules/term/c072>,
+        <https://lod.tanabata-inst.com/work-rules/term/c073>,
+        <https://lod.tanabata-inst.com/work-rules/term/c074>,
+        <https://lod.tanabata-inst.com/work-rules/term/c075>,
+        <https://lod.tanabata-inst.com/work-rules/term/c076>,
+        <https://lod.tanabata-inst.com/work-rules/term/c077>,
+        <https://lod.tanabata-inst.com/work-rules/term/c078>,
+        <https://lod.tanabata-inst.com/work-rules/term/c079> ;
+    skos:prefLabel "特別休暇"@ja ;
+    skos:scopeNote "裁判員等のための休暇と立候補のための休暇は、本文はここに数えるが、必要な時間を与えること自体は労働基準法第7条の義務。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c049-pref> .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_37> ;
+    dcterms:title "労働基準法第37条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第37条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> a wr:LawProvision ;
+    dcterms:source <https://laws.e-gov.go.jp/api/2/law_data/322AC0000000049?asof=2025-12-31&elm=MainProvision-Article_39> ;
+    dcterms:title "労働基準法第39条（2025-12-31 時点）"@ja ;
+    wr:asOf "2025-12-31"^^xsd:date ;
+    wr:lawArticle "第39条" ;
+    wr:lawId "322AC0000000049" .
+
+<https://lod.tanabata-inst.com/work-rules/term/c036> a skos:Concept ;
+    dcterms:identifier "c036" ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00567359> ;
+    skos:definition "労働者があらかじめ労働義務を負わないと定められた日"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c037>,
+        <https://lod.tanabata-inst.com/work-rules/term/c038>,
+        <https://lod.tanabata-inst.com/work-rules/term/c039>,
+        <https://lod.tanabata-inst.com/work-rules/term/c136> ;
+    skos:prefLabel "休日"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c041>,
+        <https://lod.tanabata-inst.com/work-rules/term/c043>,
+        <https://lod.tanabata-inst.com/work-rules/term/c044>,
+        <https://lod.tanabata-inst.com/work-rules/term/c045>,
+        <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:scopeNote "労働義務のある日にその義務を免除される休暇とは別。会社が定めたものという面からいうときは所定休日、法律が義務づけるものという面からいうときは法定休日を使う。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c036-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    wr:everydaySense "休暇をとった日も含めて、仕事が休みの日全般"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/35/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c047> a skos:Concept ;
+    dcterms:identifier "c047" ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:definition "労働義務のある日または時間について、労働者の請求や申出に基づきその義務が免除される休み"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c049>,
+        <https://lod.tanabata-inst.com/work-rules/term/c050>,
+        <https://lod.tanabata-inst.com/work-rules/term/c062>,
+        <https://lod.tanabata-inst.com/work-rules/term/c067>,
+        <https://lod.tanabata-inst.com/work-rules/term/c068>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    skos:prefLabel "休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    skos:scopeNote "はじめから労働義務のない休日とは別。国立国会図書館件名標目表も「休日以外の休みについて使用」と区別する。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c047-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c048> ;
+    wr:everydaySense "夏休みのような、まとまった休み。土日などの休日も含めることがある"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/89/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c050> a skos:Concept ;
+    dcterms:identifier "c050" ;
+    skos:altLabel "年休"@ja,
+        "有休"@ja,
+        "有給休暇"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、一定期間継続勤務し所定の割合以上出勤した労働者に、労働基準法に基づいて毎年与えられる有給のもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c051> ;
+    skos:prefLabel "年次有給休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c052>,
+        <https://lod.tanabata-inst.com/work-rules/term/c053>,
+        <https://lod.tanabata-inst.com/work-rules/term/c054>,
+        <https://lod.tanabata-inst.com/work-rules/term/c055>,
+        <https://lod.tanabata-inst.com/work-rules/term/c056>,
+        <https://lod.tanabata-inst.com/work-rules/term/c057>,
+        <https://lod.tanabata-inst.com/work-rules/term/c080>,
+        <https://lod.tanabata-inst.com/work-rules/term/c115>,
+        <https://lod.tanabata-inst.com/work-rules/term/c133> ;
+    skos:scopeNote "代替休暇も有給の休暇だが別のもの。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c050-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c050-2>,
+        <https://lod.tanabata-inst.com/work-rules/label/c050-3> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c050-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c080> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/39/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c087> a skos:Concept ;
+    dcterms:identifier "c087" ;
+    skos:altLabel "給与"@ja,
+        "給料"@ja ;
+    skos:closeMatch <http://id.ndl.go.jp/auth/ndlsh/00573053> ;
+    skos:definition "労働の対償として、使用者が労働者に支払うすべてのもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c088>,
+        <https://lod.tanabata-inst.com/work-rules/term/c093>,
+        <https://lod.tanabata-inst.com/work-rules/term/c106>,
+        <https://lod.tanabata-inst.com/work-rules/term/c110>,
+        <https://lod.tanabata-inst.com/work-rules/term/c117> ;
+    skos:prefLabel "賃金"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c109>,
+        <https://lod.tanabata-inst.com/work-rules/term/c115>,
+        <https://lod.tanabata-inst.com/work-rules/term/c116>,
+        <https://lod.tanabata-inst.com/work-rules/term/c121>,
+        <https://lod.tanabata-inst.com/work-rules/term/c123>,
+        <https://lod.tanabata-inst.com/work-rules/term/c124> ;
+    skos:scopeNote "本規則の「賃金の構成」（第33条）の図は基本給・手当・割増賃金の3つで、賞与を載せていない。ここでは労働基準法第11条の広い意味を採る。"@ja ;
+    skos:topConceptOf <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c087-1>,
+        <https://lod.tanabata-inst.com/work-rules/label/c087-2> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c087-pref> ;
+    wr:definedByLaw <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/11/2025-12-31> ;
+    wr:everydaySense "毎月の給料。賞与は別のものと考えることが多い"@ja .
+
+<https://lod.tanabata-inst.com/work-rules/term/c080> a skos:Concept ;
+    dcterms:identifier "c080" ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00567326> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c047> ;
+    skos:definition "休暇のうち、1か月に60時間を超える時間外労働をした労働者に、割増賃金率の引上げ分の支払に代えて、労使協定に基づいて与える有給のもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:prefLabel "代替休暇"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c011>,
+        <https://lod.tanabata-inst.com/work-rules/term/c027>,
+        <https://lod.tanabata-inst.com/work-rules/term/c039>,
+        <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c050>,
+        <https://lod.tanabata-inst.com/work-rules/term/c081>,
+        <https://lod.tanabata-inst.com/work-rules/term/c110>,
+        <https://lod.tanabata-inst.com/work-rules/term/c135> ;
+    skos:scopeNote "代休・振替休日・年次有給休暇とは別。"@ja ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c080-pref> ;
+    wr:easilyConfusedWith <https://lod.tanabata-inst.com/work-rules/term/c011>,
+        <https://lod.tanabata-inst.com/work-rules/term/c039>,
+        <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c050> ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/term/c093> a skos:Concept ;
+    dcterms:identifier "c093" ;
+    skos:altLabel "諸手当"@ja ;
+    skos:broadMatch <http://id.ndl.go.jp/auth/ndlsh/00573053> ;
+    skos:broader <https://lod.tanabata-inst.com/work-rules/term/c087> ;
+    skos:definition "賃金のうち、基本給に加えて、一定の条件に当たる労働者に支給するもの"@ja ;
+    skos:inScheme <https://lod.tanabata-inst.com/work-rules/vocabulary> ;
+    skos:narrower <https://lod.tanabata-inst.com/work-rules/term/c094>,
+        <https://lod.tanabata-inst.com/work-rules/term/c096>,
+        <https://lod.tanabata-inst.com/work-rules/term/c097>,
+        <https://lod.tanabata-inst.com/work-rules/term/c098>,
+        <https://lod.tanabata-inst.com/work-rules/term/c099>,
+        <https://lod.tanabata-inst.com/work-rules/term/c100>,
+        <https://lod.tanabata-inst.com/work-rules/term/c101>,
+        <https://lod.tanabata-inst.com/work-rules/term/c102>,
+        <https://lod.tanabata-inst.com/work-rules/term/c103>,
+        <https://lod.tanabata-inst.com/work-rules/term/c104>,
+        <https://lod.tanabata-inst.com/work-rules/term/c105> ;
+    skos:prefLabel "手当"@ja ;
+    skos:related <https://lod.tanabata-inst.com/work-rules/term/c117> ;
+    skos:scopeNote "第33条の図に従い、割増賃金は含まない。名前に手当と付く休業手当も含まない。"@ja ;
+    xl:altLabel <https://lod.tanabata-inst.com/work-rules/label/c093-1> ;
+    xl:prefLabel <https://lod.tanabata-inst.com/work-rules/label/c093-pref> ;
+    wr:everydaySense "休業手当や残業手当も含めて、名前に手当と付くもの全般"@ja ;
+    wr:legalBasis <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/11/2025-12-31> .
+
+<https://lod.tanabata-inst.com/work-rules/vocabulary> a skos:ConceptScheme ;
+    dcterms:creator <https://lod.tanabata-inst.com/work-rules/agent/tanabata-inst> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rights "出典：厚生労働省ホームページ「モデル就業規則」。この語彙は、同資料をもとに株式会社七夕研究所が加工して作成したもので、厚生労働省が作成したものではありません。"@ja ;
+    dcterms:source <https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/model/index.html> ;
+    dcterms:title "モデル就業規則の用語（労働時間・休日・休暇・賃金）"@ja ;
+    skos:hasTopConcept <https://lod.tanabata-inst.com/work-rules/term/c001>,
+        <https://lod.tanabata-inst.com/work-rules/term/c002>,
+        <https://lod.tanabata-inst.com/work-rules/term/c004>,
+        <https://lod.tanabata-inst.com/work-rules/term/c005>,
+        <https://lod.tanabata-inst.com/work-rules/term/c006>,
+        <https://lod.tanabata-inst.com/work-rules/term/c008>,
+        <https://lod.tanabata-inst.com/work-rules/term/c009>,
+        <https://lod.tanabata-inst.com/work-rules/term/c010>,
+        <https://lod.tanabata-inst.com/work-rules/term/c011>,
+        <https://lod.tanabata-inst.com/work-rules/term/c012>,
+        <https://lod.tanabata-inst.com/work-rules/term/c013>,
+        <https://lod.tanabata-inst.com/work-rules/term/c014>,
+        <https://lod.tanabata-inst.com/work-rules/term/c018>,
+        <https://lod.tanabata-inst.com/work-rules/term/c019>,
+        <https://lod.tanabata-inst.com/work-rules/term/c022>,
+        <https://lod.tanabata-inst.com/work-rules/term/c023>,
+        <https://lod.tanabata-inst.com/work-rules/term/c024>,
+        <https://lod.tanabata-inst.com/work-rules/term/c026>,
+        <https://lod.tanabata-inst.com/work-rules/term/c028>,
+        <https://lod.tanabata-inst.com/work-rules/term/c029>,
+        <https://lod.tanabata-inst.com/work-rules/term/c030>,
+        <https://lod.tanabata-inst.com/work-rules/term/c033>,
+        <https://lod.tanabata-inst.com/work-rules/term/c034>,
+        <https://lod.tanabata-inst.com/work-rules/term/c035>,
+        <https://lod.tanabata-inst.com/work-rules/term/c036>,
+        <https://lod.tanabata-inst.com/work-rules/term/c040>,
+        <https://lod.tanabata-inst.com/work-rules/term/c041>,
+        <https://lod.tanabata-inst.com/work-rules/term/c043>,
+        <https://lod.tanabata-inst.com/work-rules/term/c044>,
+        <https://lod.tanabata-inst.com/work-rules/term/c045>,
+        <https://lod.tanabata-inst.com/work-rules/term/c046>,
+        <https://lod.tanabata-inst.com/work-rules/term/c047>,
+        <https://lod.tanabata-inst.com/work-rules/term/c048>,
+        <https://lod.tanabata-inst.com/work-rules/term/c052>,
+        <https://lod.tanabata-inst.com/work-rules/term/c053>,
+        <https://lod.tanabata-inst.com/work-rules/term/c054>,
+        <https://lod.tanabata-inst.com/work-rules/term/c055>,
+        <https://lod.tanabata-inst.com/work-rules/term/c056>,
+        <https://lod.tanabata-inst.com/work-rules/term/c057>,
+        <https://lod.tanabata-inst.com/work-rules/term/c061>,
+        <https://lod.tanabata-inst.com/work-rules/term/c063>,
+        <https://lod.tanabata-inst.com/work-rules/term/c069>,
+        <https://lod.tanabata-inst.com/work-rules/term/c081>,
+        <https://lod.tanabata-inst.com/work-rules/term/c083>,
+        <https://lod.tanabata-inst.com/work-rules/term/c084>,
+        <https://lod.tanabata-inst.com/work-rules/term/c085>,
+        <https://lod.tanabata-inst.com/work-rules/term/c086>,
+        <https://lod.tanabata-inst.com/work-rules/term/c087>,
+        <https://lod.tanabata-inst.com/work-rules/term/c107>,
+        <https://lod.tanabata-inst.com/work-rules/term/c108>,
+        <https://lod.tanabata-inst.com/work-rules/term/c109>,
+        <https://lod.tanabata-inst.com/work-rules/term/c114>,
+        <https://lod.tanabata-inst.com/work-rules/term/c115>,
+        <https://lod.tanabata-inst.com/work-rules/term/c116>,
+        <https://lod.tanabata-inst.com/work-rules/term/c118>,
+        <https://lod.tanabata-inst.com/work-rules/term/c119>,
+        <https://lod.tanabata-inst.com/work-rules/term/c120>,
+        <https://lod.tanabata-inst.com/work-rules/term/c121>,
+        <https://lod.tanabata-inst.com/work-rules/term/c122>,
+        <https://lod.tanabata-inst.com/work-rules/term/c123>,
+        <https://lod.tanabata-inst.com/work-rules/term/c124>,
+        <https://lod.tanabata-inst.com/work-rules/term/c125>,
+        <https://lod.tanabata-inst.com/work-rules/term/c126>,
+        <https://lod.tanabata-inst.com/work-rules/term/c128>,
+        <https://lod.tanabata-inst.com/work-rules/term/c134>,
+        <https://lod.tanabata-inst.com/work-rules/term/c135> .
+

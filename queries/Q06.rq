@@ -1,0 +1,12 @@
+# Q06 「子の看護等休暇」は、前の版では何と呼ばれていたか。名前が変わったのはどの版か
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT ?oldName ?edition WHERE {
+  ?t skos:prefLabel "子の看護等休暇"@ja ; xl:altLabel ?l .
+  ?l xl:literalForm ?oldName ; wr:replacedIn/dcterms:identifier ?edition .
+}

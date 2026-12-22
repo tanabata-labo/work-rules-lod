@@ -1,0 +1,14 @@
+# Q10 現行の版が挙げる休暇は、法律の義務・労使協定・会社の任意のどれによるか
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT DISTINCT ?ground ?leave WHERE {
+  ?root skos:prefLabel "休暇"@ja .
+  ?t skos:broader+ ?root ; skos:prefLabel ?leave ; wr:ground/skos:prefLabel ?ground .
+  ?x dcterms:subject ?t ; dcterms:isPartOf ?v .
+  FILTER(?v IN (v:r07-12, v:r07-12-note))
+} ORDER BY ?ground ?leave

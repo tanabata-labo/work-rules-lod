@@ -1,0 +1,13 @@
+# Q08 労働基準法第37条を引いているのは、現行のモデル就業規則のどの条（またはその解説）か
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT DISTINCT ?article WHERE {
+  ?p wr:lawId "322AC0000000049" ; wr:lawArticle "第37条" .
+  { ?a wr:cites ?p } UNION { ?n wr:cites ?p ; wr:explains ?a }
+  ?a dcterms:isPartOf v:r07-12 ; wr:articleNumber ?article .
+}

@@ -1,0 +1,13 @@
+# Q02 議員の選挙に立候補する労働者のための休暇が加わったのは、どの版の、どの条の何項か
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT ?edition ?article ?paragraph WHERE {
+  ?t skos:prefLabel "立候補のための休暇"@ja .
+  ?a wr:change ?c ; dcterms:isPartOf/dcterms:identifier ?edition ; wr:articleNumber ?article .
+  ?c dcterms:subject ?t ; wr:paragraph ?paragraph .
+}

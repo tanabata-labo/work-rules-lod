@@ -1,0 +1,13 @@
+# Q11 現行の規程例が定める手当には、どんな種類があるか。それぞれ第何条か
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT DISTINCT ?allowance ?article WHERE {
+  ?root skos:prefLabel "手当"@ja .
+  ?t skos:broader+ ?root ; skos:prefLabel ?allowance .
+  ?a wr:establishes ?t ; dcterms:isPartOf v:r07-12 ; wr:articleNumber ?article .
+} ORDER BY ?article

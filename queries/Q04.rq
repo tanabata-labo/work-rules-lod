@@ -1,0 +1,11 @@
+# Q04 令和4年11月の版と令和5年7月の版の間で、第4章から第6章までに変わったところはいくつあるか
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT (COUNT(?c) AS ?changes) WHERE {
+  ?a dcterms:isPartOf v:r05-07 ; wr:change ?c .
+}

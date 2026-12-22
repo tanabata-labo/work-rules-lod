@@ -1,0 +1,13 @@
+# Q05 使用者が5日分の年次有給休暇の時季を指定する規定は、どの版から入ったか
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT ?edition ?article ?paragraph WHERE {
+  ?t skos:prefLabel "使用者による時季指定"@ja .
+  ?a wr:change ?c ; dcterms:isPartOf/dcterms:identifier ?edition ; wr:articleNumber ?article .
+  ?c dcterms:subject ?t ; wr:paragraph ?paragraph .
+}

@@ -1,0 +1,12 @@
+# Q09 母性健康管理の措置の根拠は、男女雇用機会均等法の第何条か。時点ごとに答えよ
+PREFIX wr: <https://lod.tanabata-inst.com/work-rules/def#>
+PREFIX term: <https://lod.tanabata-inst.com/work-rules/term/>
+PREFIX v: <https://lod.tanabata-inst.com/work-rules/version/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xl: <http://www.w3.org/2008/05/skos-xl#>
+
+SELECT ?asOf ?law WHERE {
+  ?t skos:prefLabel "母性健康管理の措置"@ja ; wr:legalBasis ?p .
+  ?p wr:lawId "347AC0000000113" ; wr:asOf ?asOf ; wr:lawArticle ?law .
+} ORDER BY ?asOf ?law
