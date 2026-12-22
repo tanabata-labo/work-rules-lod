@@ -47,8 +47,39 @@ for row in g.query(open("queries/Q08.rq", encoding="utf-8").read()):
 - **URI を開く**: [https://lod.tanabata-inst.com/work-rules/](https://lod.tanabata-inst.com/work-rules/)。どの URI もブラウザで開けます。`Accept: text/turtle` か `application/ld+json` を付けると、その形で返ります。
 - **SPARQL で引く**: `https://lod-api.tanabata-inst.com/work-rules/sparql`（SPARQL 1.1 の検索。読み取りだけ。認証は要りません）
 - **AI から使う（MCP）**: `https://lod-api.tanabata-inst.com/work-rules/mcp`（Streamable HTTP。認証は要りません）。言葉からの検索、原文と解説の取得、版の比較、SPARQL などの道具があります。
-- **AI 向けの手引き（スキル）**: MCP につなぐと、[モデル就業規則の調べ方](server/work_rules_lod/skills/model-work-rules-lookup/SKILL.md) と [自社の就業規則との見比べ方](server/work_rules_lod/skills/compare-own-work-rules/SKILL.md) も届きます（対応しているアプリだけ）。文章だけで、プログラムは含みません。
+- **AI 向けの手引き（スキル）**: MCP につなぐと、[モデル就業規則の調べ方](server/work_rules_lod/skills/model-work-rules-lookup/SKILL.md) と [自社の就業規則との見比べ方](server/work_rules_lod/skills/compare-own-work-rules/SKILL.md) も届きます（対応しているアプリだけ）。文章だけで、プログラムは含みません。始め方は[下](#ai-から使うときの始め方)にあります。
 - 検索の言葉のうち、うまく合わなかったものは、検索を良くするために記録します。くわしくは [server/README.md](server/README.md) を見てください。
+
+## AI から使うときの始め方
+
+[Claude Code](https://code.claude.com/docs) で確かめた手順です。MCP に対応したほかのアプリでも、同じ URL を登録すれば道具を使えます。
+
+1. MCP サーバを登録します。
+
+   ```sh
+   claude mcp add --transport http work-rules-lod https://lod-api.tanabata-inst.com/work-rules/mcp
+   ```
+
+2. Claude Code を開き直し、`/skills` と打ちます。次の2つが出れば、スキルも届いています。
+   - `work-rules-lod:model-work-rules-lookup`
+   - `work-rules-lod:compare-own-work-rules`
+3. 普通の言葉で頼みます。スキルは AI が選んで使います。
+   - 「勤務間インターバルを就業規則に入れたい。モデル就業規則ではどう書いてある？」
+   - 「代休と振替休日は何が違う？」
+   - 「この就業規則は、モデル就業規則のどの版がもとで、どこが古くなっている？」（自社の就業規則のファイルを渡して）
+
+### スキルが出ないとき
+
+スキルが出なくても、MCP の道具はそのまま使えます。Claude Code でスキルを受け取るには、次の条件があります（2026-12-22 時点。くわしくは[公式の説明](https://code.claude.com/docs/en/mcp)）。
+
+- Claude Code が v2.1.331 以降であること。`claude -p`、GitHub Actions、Agent SDK では使えません
+- **Team・Enterprise プランでは、組織の設定が要ります。** 初めはオフで、2027-01-21 から初めからオンになる予定です。それまでは、組織の所有者が管理者用の設定（managed settings）に次の1行を足します。ほかの MCP サーバが配るスキルも使えるようになるので、組織の方針に合わせて決めてください
+
+  ```json
+  { "disableDirectMcpSkills": false }
+  ```
+
+  設定は、Claude Code を開き直すと届きます。claude.ai のコネクタとして登録したときは、この設定ではなく、組織の設定の「Connectors」にある「Skills over MCP」をオンにします
 
 ## 使う前に
 
