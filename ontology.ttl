@@ -1,71 +1,66 @@
-# 株式会社七夕研究所が作成。厚生労働省が作成したものではない。CC BY 4.0
+# 出典：厚生労働省ホームページ「モデル就業規則」。株式会社七夕研究所が加工して作成。厚生労働省が作成したものではない。CC BY 4.0
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix eli: <http://data.europa.eu/eli/ontology#> .
 @prefix lrmer: <http://iflastandards.info/ns/lrm/lrmer/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix wr: <https://lod.tanabata-inst.com/work-rules/def#> .
 @prefix xl: <http://www.w3.org/2008/05/skos-xl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://lod.tanabata-inst.com/work-rules/change-type/content> a skos:Concept ;
-    skos:definition "定める内容が変わった"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/change-type> ;
-    skos:prefLabel "中身"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/change-type/new> a skos:Concept ;
-    skos:definition "条ができた"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/change-type> ;
-    skos:prefLabel "新設"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/change-type/reference> a skos:Concept ;
-    skos:definition "ほかの条の指し方だけが変わった"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/change-type> ;
-    skos:prefLabel "参照"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/change-type/wording> a skos:Concept ;
-    skos:definition "意味は同じで、書き方だけが変わった"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/change-type> ;
-    skos:prefLabel "字句"@ja .
+wr:ChapterIntro a owl:Class ;
+    rdfs:label "Chapter introduction"@en,
+        "章の前書き"@ja ;
+    rdfs:comment "ある版の、章の初めに置かれた説明。解説の版の一部"@ja ;
+    rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
+    rdfs:subClassOf eli:Expression,
+        lrmer:E3 .
 
 wr:CommentarySeries a owl:Class ;
-    rdfs:label "解説の系列"@ja ;
+    rdfs:label "Commentary across editions"@en,
+        "解説の系列"@ja ;
     rdfs:comment "版をまたいで同じとみなす、解説のまとまり"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:WorkSubdivision,
         lrmer:E2 .
 
 wr:CommentaryWork a owl:Class ;
-    rdfs:label "解説（著作）"@ja ;
+    rdfs:label "Commentary (work)"@en,
+        "解説（著作）"@ja ;
     rdfs:comment "規程例を補う、解説の全体"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Work,
         lrmer:E2 .
 
 wr:RegulationWork a owl:Class ;
-    rdfs:label "規程（著作）"@ja ;
+    rdfs:label "Model work rules (work)"@en,
+        "規程（著作）"@ja ;
     rdfs:comment "版をまたいで同じとみなす、規程例の全体"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Work,
         lrmer:E2 .
 
 wr:articleNumber a owl:DatatypeProperty ;
-    rdfs:label "条の番号"@ja ;
+    rdfs:label "article number"@en,
+        "条の番号"@ja ;
     rdfs:comment "版によって変わる"@ja ;
     rdfs:domain wr:Article ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:asOf a owl:DatatypeProperty ;
-    rdfs:label "法令の時点"@ja ;
+    rdfs:label "as of"@en,
+        "法令の時点"@ja ;
     rdfs:comment "どの日の条文か"@ja ;
     rdfs:domain wr:LawProvision ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:date .
 
 wr:broaderPartitive a owl:ObjectProperty ;
-    rdfs:label "全体"@ja ;
+    rdfs:label "whole (partitive broader)"@en,
+        "全体"@ja ;
     rdfs:comment "この語が、その一部であるもの"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
@@ -73,33 +68,38 @@ wr:broaderPartitive a owl:ObjectProperty ;
     rdfs:subPropertyOf skos:broader .
 
 wr:change a owl:ObjectProperty ;
-    rdfs:label "前の版からの変化"@ja ;
+    rdfs:label "change from the previous edition"@en,
+        "前の版からの変化"@ja ;
     rdfs:domain wr:Article ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range wr:Change .
 
 wr:changeType a owl:ObjectProperty ;
-    rdfs:label "変化の種類"@ja ;
+    rdfs:label "type of change"@en,
+        "変化の種類"@ja ;
     rdfs:comment "新設・中身・参照・字句"@ja ;
     rdfs:domain wr:Change ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range skos:Concept .
 
 wr:chapterNumber a owl:DatatypeProperty ;
-    rdfs:label "章の番号"@ja ;
-    rdfs:comment "版の条と解説の条に使う"@ja ;
+    rdfs:label "chapter number"@en,
+        "章の番号"@ja ;
+    rdfs:comment "版の条、解説の条、章の前書きに使う"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:cites a owl:ObjectProperty ;
-    rdfs:label "引用している条文"@ja ;
+    rdfs:label "cites provision"@en,
+        "引用している条文"@ja ;
     rdfs:comment "版の条と解説の条に使う。どちらに付くかで、引用の場所が分かる"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range wr:LawProvision ;
     rdfs:subPropertyOf dcterms:references .
 
 wr:definedByLaw a owl:ObjectProperty ;
-    rdfs:label "語を定義している条文"@ja ;
+    rdfs:label "defined by provision"@en,
+        "語を定義している条文"@ja ;
     rdfs:comment "条文がその語を定義している"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
@@ -108,7 +108,8 @@ wr:definedByLaw a owl:ObjectProperty ;
 
 wr:easilyConfusedWith a owl:ObjectProperty,
         owl:SymmetricProperty ;
-    rdfs:label "取り違えやすい語"@ja ;
+    rdfs:label "easily confused with"@en,
+        "取り違えやすい語"@ja ;
     rdfs:comment "向きはない"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
@@ -116,14 +117,16 @@ wr:easilyConfusedWith a owl:ObjectProperty,
     rdfs:subPropertyOf skos:related .
 
 wr:editionStatement a owl:DatatypeProperty ;
-    rdfs:label "版の表示"@ja ;
+    rdfs:label "edition statement"@en,
+        "版の表示"@ja ;
     rdfs:comment "表紙のとおり"@ja ;
     rdfs:domain wr:Edition ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
 wr:establishes a owl:ObjectProperty ;
-    rdfs:label "定めている"@ja ;
+    rdfs:label "establishes"@en,
+        "定めている"@ja ;
     rdfs:comment "規程例の条が、その制度・休み・手当を設けている。触れているだけなら dcterms:subject"@ja ;
     rdfs:domain wr:Article ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
@@ -131,13 +134,15 @@ wr:establishes a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:subject .
 
 wr:everydaySense a owl:AnnotationProperty ;
-    rdfs:label "日常語での意味"@ja ;
+    rdfs:label "sense in everyday language"@en,
+        "日常語での意味"@ja ;
     rdfs:comment "法令の意味とずれるときだけ"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subPropertyOf skos:scopeNote .
 
 wr:excludableFromPremiumBase a owl:ObjectProperty ;
-    rdfs:label "割増賃金の基礎から除ける根拠"@ja ;
+    rdfs:label "provision allowing exclusion from the premium-wage base"@en,
+        "割増賃金の基礎から除ける根拠"@ja ;
     rdfs:comment "手当を割増賃金の計算の基礎に入れなくてよいとする条文"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
@@ -145,318 +150,207 @@ wr:excludableFromPremiumBase a owl:ObjectProperty ;
     rdfs:subPropertyOf wr:legalBasis .
 
 wr:explains a owl:ObjectProperty ;
-    rdfs:label "解説している条"@ja ;
+    rdfs:label "explains"@en,
+        "解説している条"@ja ;
     rdfs:domain wr:Commentary ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range wr:Article .
 
 wr:ground a owl:ObjectProperty ;
-    rdfs:label "設ける根拠"@ja ;
+    rdfs:label "ground for the leave"@en,
+        "設ける根拠"@ja ;
     rdfs:comment "休みが、法律の義務・労使協定・会社の任意のどれによるか"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range skos:Concept .
 
 wr:labelKind a owl:DatatypeProperty ;
-    rdfs:label "表記の種類"@ja ;
+    rdfs:label "kind of label"@en,
+        "表記の種類"@ja ;
     rdfs:comment "略・同義・表記・旧など"@ja ;
     rdfs:domain xl:Label ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
 wr:lawArticle a owl:DatatypeProperty ;
-    rdfs:label "条"@ja ;
+    rdfs:label "article of law"@en,
+        "条"@ja ;
     rdfs:domain wr:LawProvision ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
 wr:lawAsOf a owl:DatatypeProperty ;
-    rdfs:label "踏まえた法令の時点"@ja ;
+    rdfs:label "law as of"@en,
+        "踏まえた法令の時点"@ja ;
     rdfs:comment "表紙の年月"@ja ;
     rdfs:domain wr:Edition ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:gYearMonth .
 
 wr:lawId a owl:DatatypeProperty ;
-    rdfs:label "法令ID"@ja ;
+    rdfs:label "law ID (e-Gov)"@en,
+        "法令ID"@ja ;
     rdfs:comment "e-Gov の15桁"@ja ;
     rdfs:domain wr:LawProvision ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
 wr:lawParagraph a owl:DatatypeProperty ;
-    rdfs:label "項"@ja ;
+    rdfs:label "paragraph of law"@en,
+        "項"@ja ;
     rdfs:comment "項まで引用しているとき"@ja ;
     rdfs:domain wr:LawProvision ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:notInText a owl:DatatypeProperty ;
-    rdfs:label "本文に出ない表記"@ja ;
+    rdfs:label "not found in the text"@en,
+        "本文に出ない表記"@ja ;
     rdfs:domain xl:Label ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:boolean .
 
+wr:optionCaption a owl:DatatypeProperty ;
+    rdfs:label "option caption"@en,
+        "例の説明"@ja ;
+    rdfs:comment "「［例N］」で始まる、その例の説明の文字。1つを選ぶ例だけ"@ja ;
+    rdfs:domain wr:Article ;
+    rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
+    rdfs:range rdf:langString .
+
 wr:optionLabel a owl:DatatypeProperty ;
-    rdfs:label "選択肢の名前"@ja ;
+    rdfs:label "option label"@en,
+        "選択肢の名前"@ja ;
     rdfs:comment "例1〜例3"@ja ;
     rdfs:domain wr:ArticleSeries ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
 wr:pages a owl:DatatypeProperty ;
-    rdfs:label "ページ数"@ja ;
+    rdfs:label "number of pages"@en,
+        "ページ数"@ja ;
     rdfs:domain wr:EditionFile ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:paragraph a owl:DatatypeProperty ;
-    rdfs:label "項"@ja ;
+    rdfs:label "paragraph"@en,
+        "項"@ja ;
     rdfs:domain wr:Change ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:paragraphCount a owl:DatatypeProperty ;
-    rdfs:label "項の数"@ja ;
+    rdfs:label "number of paragraphs"@en,
+        "項の数"@ja ;
     rdfs:comment "規程例の項"@ja ;
     rdfs:domain wr:Article ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:integer .
 
 wr:presumedCurrentUntil a owl:DatatypeProperty ;
-    rdfs:label "次の版の年月（みなし）"@ja ;
+    rdfs:label "presumed current until"@en,
+        "次の版の年月（みなし）"@ja ;
     rdfs:comment "手元の次の版の年月。間に別の版がないとは確かめていない"@ja ;
     rdfs:domain wr:Edition ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:gYearMonth .
 
 wr:replacedIn a owl:ObjectProperty ;
-    rdfs:label "使われなくなった版"@ja ;
+    rdfs:label "replaced in edition"@en,
+        "使われなくなった版"@ja ;
     rdfs:comment "旧い名が、新しい名に替わった版"@ja ;
     rdfs:domain xl:Label ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range wr:Edition .
 
 wr:retrieved a owl:DatatypeProperty ;
-    rdfs:label "取得した日"@ja ;
+    rdfs:label "date retrieved"@en,
+        "取得した日"@ja ;
     rdfs:domain wr:EditionFile ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:date .
 
 wr:sha256 a owl:DatatypeProperty ;
-    rdfs:label "ハッシュ値"@ja ;
+    rdfs:label "SHA-256 hash"@en,
+        "ハッシュ値"@ja ;
     rdfs:comment "同じファイルかを確かめるため"@ja ;
     rdfs:domain wr:EditionFile ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range xsd:string .
 
-<https://lod.tanabata-inst.com/work-rules/group/g01> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c050>,
-        <https://lod.tanabata-inst.com/work-rules/term/c062>,
-        <https://lod.tanabata-inst.com/work-rules/term/c067>,
-        <https://lod.tanabata-inst.com/work-rules/term/c068> ;
-    skos:prefLabel "休暇：法律が義務づけるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g02> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c080> ;
-    skos:prefLabel "休暇：労使協定を結んで設けるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g03> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c049> ;
-    skos:prefLabel "休暇：会社が任意に設けるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g04> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c058>,
-        <https://lod.tanabata-inst.com/work-rules/term/c064>,
-        <https://lod.tanabata-inst.com/work-rules/term/c066>,
-        <https://lod.tanabata-inst.com/work-rules/term/c071> ;
-    skos:prefLabel "休業：労働者の事情によるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g05> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c082> ;
-    skos:prefLabel "休業：会社の都合によるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g06> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c136> ;
-    skos:prefLabel "休日：定めた者による分け方"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g07> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c037>,
-        <https://lod.tanabata-inst.com/work-rules/term/c038> ;
-    skos:prefLabel "休日：法律の義務による分け方"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g08> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c039> ;
-    skos:prefLabel "休日：決まり方による分け方"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g09> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c088>,
-        <https://lod.tanabata-inst.com/work-rules/term/c093>,
-        <https://lod.tanabata-inst.com/work-rules/term/c110> ;
-    skos:prefLabel "賃金：賃金の構成（第33条の図）"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g10> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c094>,
-        <https://lod.tanabata-inst.com/work-rules/term/c096>,
-        <https://lod.tanabata-inst.com/work-rules/term/c097>,
-        <https://lod.tanabata-inst.com/work-rules/term/c098>,
-        <https://lod.tanabata-inst.com/work-rules/term/c099> ;
-    skos:prefLabel "手当：規程例にあるもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g11> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c100>,
-        <https://lod.tanabata-inst.com/work-rules/term/c101>,
-        <https://lod.tanabata-inst.com/work-rules/term/c102>,
-        <https://lod.tanabata-inst.com/work-rules/term/c103>,
-        <https://lod.tanabata-inst.com/work-rules/term/c104>,
-        <https://lod.tanabata-inst.com/work-rules/term/c105> ;
-    skos:prefLabel "手当：解説だけに出るもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/group/g12> a skos:Collection ;
-    skos:member <https://lod.tanabata-inst.com/work-rules/term/c106>,
-        <https://lod.tanabata-inst.com/work-rules/term/c117> ;
-    skos:prefLabel "賃金：図に載っていないもの"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/term/c040> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c051> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/agreement> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c059> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c060> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c061> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c065> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c070> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c072> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c073> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c074> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c075> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c076> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c077> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c078> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c079> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
+wr:sourceText a owl:DatatypeProperty ;
+    rdfs:label "source text"@en,
+        "原文"@ja ;
+    rdfs:comment "公表された文書の文字。誤りも直さない。空欄は＿、表は Markdown、図と式は〔 〕の中に書き起こす"@ja ;
+    rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
+    rdfs:range rdf:langString .
 
 wr:ArticleSeries a owl:Class ;
-    rdfs:label "条の系列"@ja ;
+    rdfs:label "Article across editions"@en,
+        "条の系列"@ja ;
     rdfs:comment "番号が変わっても同じとみなす条"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:WorkSubdivision,
         lrmer:E2 .
 
 wr:Commentary a owl:Class ;
-    rdfs:label "解説の条"@ja ;
+    rdfs:label "Commentary in an edition"@en,
+        "解説の条"@ja ;
     rdfs:comment "ある版の、解説のまとまり"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Expression,
         lrmer:E3 .
 
-<https://lod.tanabata-inst.com/work-rules/term/c049> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c050> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c062> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c064> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c066> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c067> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c068> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/law> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c071> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/voluntary> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c080> wr:ground <https://lod.tanabata-inst.com/work-rules/ground/agreement> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c094> skos:note "割増賃金の基礎から除けるかは、名前ではなく、労働者の事情に応じて額が決まっているかなどの実質で決まる。"@ja ;
-    wr:excludableFromPremiumBase <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37-5/2025-12-31> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c096> skos:note "割増賃金の基礎から除けるかは、名前ではなく、労働者の事情に応じて額が決まっているかなどの実質で決まる。"@ja ;
-    wr:excludableFromPremiumBase <https://lod.tanabata-inst.com/work-rules/law/322AC0000000049/37-5/2025-12-31> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c100> skos:note "割増賃金の基礎から除けるかは、名前ではなく、労働者の事情に応じて額が決まっているかなどの実質で決まる。"@ja ;
-    wr:excludableFromPremiumBase <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c101> skos:note "割増賃金の基礎から除けるかは、名前ではなく、労働者の事情に応じて額が決まっているかなどの実質で決まる。"@ja ;
-    wr:excludableFromPremiumBase <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
-
-<https://lod.tanabata-inst.com/work-rules/term/c102> skos:note "割増賃金の基礎から除けるかは、名前ではなく、労働者の事情に応じて額が決まっているかなどの実質で決まる。"@ja ;
-    wr:excludableFromPremiumBase <https://lod.tanabata-inst.com/work-rules/law/322M40000100023/21/2025-12-31> .
-
 wr:legalBasis a owl:ObjectProperty ;
-    rdfs:label "根拠の条文"@ja ;
+    rdfs:label "legal basis"@en,
+        "根拠の条文"@ja ;
     rdfs:comment "用語が指す制度の根拠"@ja ;
     rdfs:domain skos:Concept ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:range wr:LawProvision ;
     rdfs:subPropertyOf dcterms:references .
 
-<https://lod.tanabata-inst.com/work-rules/ground/agreement> a skos:Concept ;
-    skos:definition "労使協定を結んだときに設けられる"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/ground> ;
-    skos:prefLabel "労使協定"@ja .
-
 wr:Change a owl:Class ;
-    rdfs:label "変化"@ja ;
+    rdfs:label "Change"@en,
+        "変化"@ja ;
     rdfs:comment "前の版からの違い"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> .
 
 wr:EditionFile a owl:Class ;
-    rdfs:label "版のファイル"@ja ;
+    rdfs:label "File of an edition"@en,
+        "版のファイル"@ja ;
     rdfs:comment "公表されたファイル"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Manifestation,
         lrmer:E4 .
 
-<https://lod.tanabata-inst.com/work-rules/ground> a skos:ConceptScheme ;
-    dcterms:title "休みを設ける根拠"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/change-type> a skos:ConceptScheme ;
-    dcterms:title "変化の種類"@ja .
-
 wr:Edition a owl:Class ;
-    rdfs:label "版"@ja ;
+    rdfs:label "Edition"@en,
+        "版"@ja ;
     rdfs:comment "規程または解説の、ある時点の本文"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Expression,
         lrmer:E3 .
 
 wr:Article a owl:Class ;
-    rdfs:label "版の条"@ja ;
+    rdfs:label "Article in an edition"@en,
+        "版の条"@ja ;
     rdfs:comment "ある版の、規程例の条"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:Expression,
         lrmer:E3 .
 
 wr:LawProvision a owl:Class ;
-    rdfs:label "法令の条文"@ja ;
+    rdfs:label "Provision of law"@en,
+        "法令の条文"@ja ;
     rdfs:comment "ある時点の、法令の条または項"@ja ;
     rdfs:isDefinedBy <https://lod.tanabata-inst.com/work-rules/def> ;
     rdfs:subClassOf eli:LegalResourceSubdivision .
 
-<https://lod.tanabata-inst.com/work-rules/ground/law> a skos:Concept ;
-    skos:definition "法律が、与えることを会社に義務づけている"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/ground> ;
-    skos:prefLabel "法律の義務"@ja .
-
-<https://lod.tanabata-inst.com/work-rules/ground/voluntary> a skos:Concept ;
-    skos:definition "会社が任意に設ける"@ja ;
-    skos:inScheme <https://lod.tanabata-inst.com/work-rules/ground> ;
-    skos:prefLabel "会社の任意"@ja .
-
 <https://lod.tanabata-inst.com/work-rules/def> a owl:Ontology ;
     dcterms:creator <https://lod.tanabata-inst.com/work-rules/agent/tanabata-inst> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:title "モデル就業規則の版と条を記述するための項目"@ja .
+    dcterms:title "Terms for describing editions and articles of the Model Work Rules"@en,
+        "モデル就業規則の版と条を記述するための項目"@ja .
 

@@ -8,9 +8,13 @@ MCP の作りは、別の MCP を Lambda で動かしたときに踏んだ障害
 
 import hmac
 import os
+from functools import lru_cache
+from pathlib import Path
 from urllib.parse import parse_qs
 
 import anyio.to_thread
+from mcp.extensions.skills.catalog import SkillCatalog
+from mcp.extensions.skills.server import Skills
 from mcp.server import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse, PlainTextResponse, Response
@@ -90,18 +94,27 @@ async def sparql(request) -> Response:
     return Response(body, media_type=media + ("; charset=utf-8" if media.startswith("text/") else ""))
 
 
+@lru_cache(1)
+def skills() -> SkillCatalog:
+    """使い方の手引き（skills/）。対応している相手（SEP-2640）は、MCP につなぐだけで受け取れる。"""
+    return SkillCatalog(Path(__file__).parent / "skills")
+
+
 def build_server() -> MCPServer:
     server = MCPServer(
         name="work-rules-lod",
         title="モデル就業規則 Linked Data",
         instructions=(
             "厚生労働省「モデル就業規則」7版（平成30年1月〜令和7年12月）の第4〜6章（労働時間・休日・休暇・賃金）を、"
-            "用語・条・版の変化・根拠の法令でたどる。まず search で言葉から探し、見つけた uri を "
+            "原文・用語・版の変化・根拠の法令でたどる。まず search で言葉から探し、見つけた uri を "
             "dereference に渡して内容を読む。複雑な条件は run_sparql。版の違いは compare_editions、法令からは find_by_law、"
             "版と条番号が分かっているときは get_article が早い。"
-            "答えるときは、どの版の話かと根拠の URI を示し、取り違えやすい語があれば違いを説明すること。" + tools.NOTICE
+            "答えるときは、どの版の話かを示し、原文から引用し、page のリンク（公表の PDF、e-Gov の条文）を添え、取り違えやすい語が"
+            "あれば違いを説明すること。データに無いことを一般知識やほかの調べで補ったら、その部分を分けて書くこと。法改正の動きなど"
+            "新しいことはこのデータに無い。聞かれたら Web などで確かめること。" + tools.NOTICE
         ),
         version=__version__,
+        extensions=[Skills(skills())],
     )
     # 公開の口が無いので内部に触る。SDK が変わって無くなったら、黙って通さず KeyError で気づく
     del server._lowlevel_server._request_handlers["subscriptions/listen"]

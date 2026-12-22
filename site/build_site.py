@@ -6,11 +6,12 @@ import json
 import re
 import shutil
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import markdown
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, FOAF, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, ORG, OWL, RDF, RDFS, SKOS, VOID, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
@@ -20,10 +21,12 @@ API = "https://lod-api.tanabata-inst.com/work-rules/"
 WR, LRM, XL = Namespace(B + "def#"), Namespace("http://iflastandards.info/ns/lrm/lrmer/"), Namespace("http://www.w3.org/2008/05/skos-xl#")
 NDL = Namespace("http://ndl.go.jp/dcndl/terms/")
 REPO = "https://github.com/tanabata-labo/work-rules-lod"
-DUMPS = ("data.ttl", "vocabulary.ttl", "ontology.ttl", "shapes.ttl")
+DUMPS = ("data.ttl", "text.ttl", "vocabulary.ttl", "ontology.ttl", "shapes.ttl")
+
+pool, pending = ThreadPoolExecutor(16), []
 
 g = Graph()
-for n in DUMPS[:3]:
+for n in DUMPS[:4]:
     g.parse(ROOT / n)
 v = lambda s, p: g.value(s, p)
 esc = lambda s: html.escape(str(s))
@@ -37,9 +40,14 @@ NAMES = {
     DCTERMS.title: "題名", DCTERMS.alternative: "目次での見出し", DCTERMS.creator: "作成者", DCTERMS.publisher: "公表した者", DCTERMS.issued: "公表・公開", DCTERMS.identifier: "識別子", DCTERMS.language: "言語",
     DCTERMS.isPartOf: "全体", DCTERMS.hasPart: "含まれるもの", DCTERMS.isVersionOf: "版をまたぐまとまり", DCTERMS.hasVersion: "版", DCTERMS.replaces: "前のもの", DCTERMS.subject: "扱っている用語・主題",
     DCTERMS.source: "もとの資料", DCTERMS.references: "参照", DCTERMS.license: "ライセンス", DCTERMS.rights: "出典と加工の表示", DCTERMS.description: "説明", DCTERMS["format"]: "ファイル形式",
-    LRM.R2: "各版での現れ", LRM.R3: "ファイル", LRM.R20: "補う相手", XL.literalForm: "表記", NDL.transcription: "よみ", FOAF.name: "名前", RDFS.label: "名前", RDFS.comment: "説明",
+    LRM.R2: "各版での現れ", LRM.R3: "ファイル", LRM.R20: "補う相手", XL.literalForm: "表記", NDL.transcription: "よみ", FOAF.name: "名前", FOAF.page: "読むページ", FOAF.homepage: "入口", RDFS.label: "名前", RDFS.comment: "説明",
+    DCTERMS.modified: "直した日", DCTERMS.contributor: "加工した者", ORG.subOrganizationOf: "上位の組織", OWL.sameAs: "同じもの（ほかのデータ）", DCAT.distribution: "ファイル", DCAT.downloadURL: "ダウンロード", DCAT.mediaType: "形式",
+    VOID.dataDump: "まとめて取るファイル", VOID.sparqlEndpoint: "SPARQL エンドポイント", VOID.subset: "部分", VOID.triples: "トリプルの数", VOID.vocabulary: "使っている語彙", VOID.exampleResource: "例", VOID.uriSpace: "URI の始まり",
+    VOID.linkPredicate: "つなぎ方", VOID.subjectsTarget: "つなぐ元", VOID.objectsTarget: "つなぐ先",
 }  # fmt: skip
 for s, o in g.subject_objects(RDFS.label):
+    if o.language == "en":
+        continue
     NAMES.setdefault(s, str(o))
 INVERSE = [
     (WR.establishes, "この用語を定めている条"), (WR.cites, "引用している条・解説"), (WR.definedByLaw, "この条文が定義している用語"), (WR.legalBasis, "この条文を根拠とする用語"),
@@ -47,10 +55,10 @@ INVERSE = [
     (WR.changeType, "この種類の変化"), (DCTERMS.subject, "触れている条・解説（現行の版）"), (LRM.R3, "このファイルに収まる版"), (SKOS.member, "分類の見出し"), (DCTERMS.replaces, "次のもの"),
     (XL.prefLabel, "この表記の用語"), (XL.altLabel, "この表記の用語"), (XL.hiddenLabel, "この表記の用語"), (LRM.R20, "補っている解説"), (DCTERMS.isPartOf, "含まれるもの"),
 ]  # fmt: skip
-HIDE = {RDF.type, SKOS.inScheme, SKOS.topConceptOf, SKOS.definition, SKOS.note, XL.prefLabel, XL.altLabel, XL.hiddenLabel, WR.everydaySense, SKOS.hasTopConcept, RDFS.isDefinedBy, DCTERMS.hasVersion}
+HIDE = {RDF.type, SKOS.inScheme, SKOS.topConceptOf, SKOS.definition, SKOS.note, XL.prefLabel, XL.altLabel, XL.hiddenLabel, WR.everydaySense, SKOS.hasTopConcept, RDFS.isDefinedBy, DCTERMS.hasVersion, WR.sourceText, WR.optionCaption, FOAF.page}
 ORDER = [SKOS.scopeNote, SKOS.historyNote, WR.easilyConfusedWith, SKOS.broader, SKOS.narrower, SKOS.related, WR.ground, WR.articleNumber, WR.establishes, WR.cites, WR.definedByLaw, WR.legalBasis]
 KINDS = {WR.RegulationWork: "規程（著作）", WR.CommentaryWork: "解説（著作）", WR.Edition: "版", WR.EditionFile: "ファイル", WR.ArticleSeries: "条（版をまたぐまとまり）", WR.Article: "規程例の条", WR.CommentarySeries: "解説（版をまたぐまとまり）",
-    WR.Commentary: "解説", WR.Change: "版の間の変化", WR.LawProvision: "法令の条文", SKOS.Concept: "用語", SKOS.Collection: "分類の見出し", SKOS.ConceptScheme: "用語集・値の一覧", XL.Label: "用語の表記", FOAF.Organization: "組織"}  # fmt: skip
+    WR.Commentary: "解説", WR.ChapterIntro: "章の前書き", WR.Change: "版の間の変化", WR.LawProvision: "法令の条文", SKOS.Concept: "用語", SKOS.Collection: "分類の見出し", SKOS.ConceptScheme: "用語集・値の一覧", XL.Label: "用語の表記", FOAF.Organization: "組織", DCAT.Distribution: "ファイル", VOID.Linkset: "ほかのデータへのつながり", VOID.Dataset: "データ"}  # fmt: skip
 
 
 def label(u) -> str:
@@ -63,6 +71,9 @@ def label(u) -> str:
         no = "・".join(dict.fromkeys(f"第{v(a, WR.articleNumber)}条" for a in arts))
         opt = "・".join(str(x) for a in arts if (x := v(v(a, DCTERMS.isVersionOf), WR.optionLabel)))
         return f"{ed} {no} {v(u, DCTERMS.title)}" + (f"（{opt}）" if opt else "") + ("の解説" if WR.Commentary in types else "")
+    if WR.ChapterIntro in types:
+        ed = v(v(u, DCTERMS.isPartOf), WR.editionStatement)
+        return f"{ed} 第{v(u, WR.chapterNumber)}章 {v(u, DCTERMS.title)}（前書き）"
     if WR.Edition in types:
         return f"{v(u, WR.editionStatement)}" + ("（解説）" if str(u).endswith("-note") else "")
     if WR.ArticleSeries in types:
@@ -74,7 +85,7 @@ def label(u) -> str:
     if WR.EditionFile in types:
         return local(u).split("/")[1]
     for p in (SKOS.prefLabel, DCTERMS.title, XL.literalForm, FOAF.name, RDFS.label):
-        if x := v(u, p):
+        if x := next((o for o in g.objects(u, p) if o.language != "en"), None):
             return str(x)
     s = str(u)
     if "id.ndl.go.jp/auth/ndlsh/" in s:
@@ -120,12 +131,45 @@ def page(title, body, path, kind="", alt=True) -> str:
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} — モデル就業規則 Linked Data</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/work-rules/style.css">{links}</head><body>
-<header class="top"><div class="wrap"><nav aria-label="サイト内"><a href="/work-rules/">モデル就業規則 Linked Data</a><a href="/work-rules/sparql.html">SPARQL を試す</a><a href="/work-rules/source-discrepancies.html">原本の番号のずれ</a><a href="{REPO}">GitHub</a></nav></div></header>
+<header class="top"><div class="wrap"><nav aria-label="サイト内"><a href="/work-rules/">モデル就業規則 Linked Data</a><a href="/work-rules/sparql.html">SPARQL を試す</a><a href="/work-rules/source-discrepancies.html">原本で見つかった誤り</a><a href="{REPO}">GitHub</a></nav></div></header>
 <main class="wrap">{f'<p class="kind">{esc(kind)}</p>' if kind else ''}<h1>{esc(title)}</h1>
 {body}
-</main><footer><div class="wrap">{foot}<p>出典：厚生労働省ホームページ「モデル就業規則」。株式会社七夕研究所が加工して作成したもので、<strong>厚生労働省が作成したものではありません。</strong>用語の定義や分類は、労務の専門家の確認を受けていません。法的な判断には、原本と法令を確かめてください。</p><p><a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> 株式会社七夕研究所</p></div></footer>
+</main><footer><div class="wrap">{foot}<p>出典：厚生労働省ホームページ「モデル就業規則」。株式会社七夕研究所が加工して作成したもので、<strong>厚生労働省が作成したものではありません。</strong>用語の定義や分類は、労務の専門家の確認を受けていません。法的な判断には、原本と法令を確かめてください。</p><p>原文は<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>、そのほかのデータは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> 株式会社七夕研究所</p></div></footer>
 </body></html>
 """
+
+
+def text_html(text: str) -> str:
+    """原文。表の行（| で始まる）は表に、ほかは1行を1段落にする。"""
+    out, table = [], []
+
+    def flush():
+        if table:
+            row = lambda s: "<tr>" + "".join(f"<td>{esc(c.strip())}</td>" for c in s[1:-1].split("|")) + "</tr>"
+            out.append('<div class="scroll"><table>' + "".join(row(s) for i, s in enumerate(table) if i != 1) + "</table></div>")
+            table.clear()
+
+    for s in text.split("\n"):
+        if s.startswith("|"):
+            table.append(s)
+            continue
+        flush()
+        if s:
+            out.append(f"<p>{esc(s)}</p>")
+    flush()
+    return "".join(out)
+
+
+def source_text(u, title: str) -> str:
+    cap = v(u, WR.optionCaption)
+    pdf = v(u, FOAF.page)
+    return (
+        f'<section class="source"><h2>{esc(title)}</h2>'
+        + (f'<div class="caption">{text_html(cap)}</div>' if cap else "")
+        + f'<blockquote cite="{esc(pdf)}">{text_html(v(u, WR.sourceText))}</blockquote>'
+        + f'<p class="sub">出典：厚生労働省ホームページ「モデル就業規則」（<a href="{esc(pdf)}">公表の PDF のこのページ</a>、<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。'
+        "文字は、誤りも含めて直していません。＿ は空欄、〔 〕は式や図を七夕研究所が文字に書き起こしたものです。</p></section>"
+    )
 
 
 def props(pairs) -> str:
@@ -145,6 +189,12 @@ def resource(u) -> str:
     notes = sorted(g.objects(u, SKOS.note)) + [n for c in g.subjects(WR.explains, u) for n in g.objects(c, SKOS.note)]
     head = "原本の番号のずれ" if types & {WR.Article, WR.Commentary} else "注"
     body += "".join(f'<p class="warn"><strong>{head}:</strong> {esc(n)}</p>' for n in notes)
+    if WR.LawProvision in types:
+        body += f'<p class="lead"><a href="{esc(v(u, FOAF.page))}">e-Gov 法令検索で、この時点の条文を読む</a></p>'
+    if v(u, WR.sourceText):
+        body += source_text(u, "原文")
+    for c in sorted(g.subjects(WR.explains, u)):
+        body += source_text(c, "解説の原文")
     out = defaultdict(list)
     for p, o in g.predicate_objects(u):
         if p not in HIDE:
@@ -183,10 +233,14 @@ def one(u) -> Graph:
     return x
 
 
-def write(path: str, text: str) -> None:
+def _write(path: str, text: str) -> None:
     f = DIST / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8", newline="\n")
+
+
+def write(path: str, text: str) -> None:
+    pending.append(pool.submit(_write, path, text))  # Windows ではファイルを開くのが遅いので、並べて書く
 
 
 def data_files(stem: str, x: Graph, ttl=True) -> None:
@@ -206,14 +260,14 @@ def index() -> str:
     n = len(list(g.subjects(SKOS.inScheme, voc)))
     tops = "".join(tree(c) for c in sorted(g.objects(voc, SKOS.hasTopConcept), key=str))
     eds = sorted((e for e in g.subjects(RDF.type, WR.Edition) if not str(e).endswith("-note")), key=sort_key, reverse=True)
-    arts = sorted((a for a in g.objects(LATEST, DCTERMS.hasPart)), key=sort_key)
+    arts = sorted(g.objects(LATEST, DCTERMS.hasPart), key=sort_key)
     ch = sorted(g.subject_objects(WR.change), key=lambda x: sort_key(x[0]), reverse=True)
     ch = [(a, c) for a, c in ch if str(v(v(c, WR.changeType), SKOS.prefLabel)) in ("新設", "中身")]
     rows = "".join(f"<tr><td>{link(a, None)}</td><td>{esc(v(c, DCTERMS.description))}</td></tr>" for a, c in ch)
     lis = lambda xs: "<ul>" + "".join(f"<li>{link(x, None)}</li>" for x in xs) + "</ul>"
-    body = f"""<p class="lead">厚生労働省「モデル就業規則」の7つの版（平成30年1月〜令和7年12月）の第4章から第6章を、用語・条・版の変化・根拠の法令でたどれるようにしたデータです。</p>
-<p class="warn"><strong>原本の番号のずれを見つけました。</strong> 版と条と法令の時点をつないだところ、解説の中の引用の番号のずれが14か所ありました。どれも後の版で直っています。<a href="/work-rules/source-discrepancies.html">くわしく見る</a></p>
-<h2>使い方</h2>{props([("SPARQL", '<a href="/work-rules/sparql.html">入力画面で試す</a>。エンドポイントは <code>' + API + 'sparql</code>'), ("AI から使う（MCP）", f"<code>{API}mcp</code> を、Claude などのコネクタに登録します。認証は要りません。"), ("まとめて取る", "・".join(f'<a href="/work-rules/{d}">{d}</a>' for d in DUMPS)), ("URI", f'<a href="/work-rules/term/c050">{B}term/c050</a> のように、用語・条・法令の条文がそれぞれ URI を持ちます。Accept で Turtle や JSON-LD も取れます。'), ("項目の定義", '<a href="/work-rules/def">型と項目の一覧</a>')])}
+    body = f"""<p class="lead">厚生労働省「モデル就業規則」の7つの版（平成30年1月〜令和7年12月）の第4章から第6章を、原文・用語・版の変化・根拠の法令でたどれるようにしたデータです。</p>
+<p class="warn"><strong>原本の誤りを見つけました。</strong> 版と条と法令の時点をつないだところ、解説の中の引用の番号のずれが14か所ありました。どれも後の版で直っています。字の誤りも9種類あり、3種類は現行の版にもあります。<a href="/work-rules/source-discrepancies.html">くわしく見る</a></p>
+<h2>使い方</h2>{props([("SPARQL", '<a href="/work-rules/sparql.html">入力画面で試す</a>。エンドポイントは <code>' + API + 'sparql</code>'), ("AI から使う（MCP）", f"<code>{API}mcp</code> を、Claude などのコネクタに登録します。認証は要りません。就業規則の調べ方と、自社の就業規則との見比べ方の手引き（スキル）も一緒に届きます（対応しているアプリだけ）。"), ("まとめて取る", "・".join(f'<a href="/work-rules/{d}">{d}</a>' for d in DUMPS)), ("URI", f'<a href="/work-rules/term/c050">{B}term/c050</a> のように、用語・条・法令の条文がそれぞれ URI を持ちます。Accept で Turtle や JSON-LD も取れます。'), ("項目の定義", '<a href="/work-rules/def">型と項目の一覧</a>')])}
 <h2>版</h2>{lis(eds)}
 <h2>現行の版の条（第4〜6章）</h2>{lis(arts)}
 <h2>版の間で変わったこと</h2><p class="sub">新設と、中身の変化だけを載せています。</p><div class="scroll"><table><thead><tr><th scope="col">条</th><th scope="col">変わったこと</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -228,9 +282,10 @@ def definitions() -> str:
         body += f"<h2>{title}</h2>"
         for u in us:
             name = str(u).split("#")[1]
-            pairs = [(n, "、".join(link(o, None) if str(o).startswith(B) else f"<code>{esc(o)}</code>" for o in sorted(g.objects(u, p))))
-                     for n, p in (("上位", RDFS.subClassOf), ("上位", RDFS.subPropertyOf), ("使う型", RDFS.domain), ("指す先", RDFS.range)) if (u, p, None) in g]  # fmt: skip
-            body += f'<section id="{name}"><h3>{esc(v(u, RDFS.label))} <code>wr:{name}</code></h3>{"<p>" + esc(c) + "</p>" if (c := v(u, RDFS.comment)) else ""}{props(pairs)}</section>'
+            en = next((str(o) for o in g.objects(u, RDFS.label) if o.language == "en"), "")
+            pairs = [("英語", esc(en)), *[(n, "、".join(link(o, None) if str(o).startswith(B) else f"<code>{esc(o)}</code>" for o in sorted(g.objects(u, p))))
+                     for n, p in (("上位", RDFS.subClassOf), ("上位", RDFS.subPropertyOf), ("使う型", RDFS.domain), ("指す先", RDFS.range)) if (u, p, None) in g]]  # fmt: skip
+            body += f'<section id="{name}"><h3>{esc(label(u))} <code>wr:{name}</code></h3>{"<p>" + esc(c) + "</p>" if (c := v(u, RDFS.comment)) else ""}{props(pairs)}</section>'
     return page("型と項目", body, "def")
 
 
@@ -272,10 +327,13 @@ def main() -> None:
     for n in ("style.css", "sparql.js"):
         shutil.copyfile(ROOT / "site" / n, DIST / "work-rules" / n)
     (DIST / "uris.json").write_text(json.dumps([str(u) for u in subjects]), encoding="utf-8")
+    for x in pending:
+        x.result()
     # サイトの中へのリンクが、すべて開けること
     bad = set()
-    for f in DIST.rglob("*.html"):
-        for h in re.findall(r'href="(/[^"#]*)', f.read_text(encoding="utf-8")):
+    read = lambda f: re.findall(r'href="(/[^"#]*)', f.read_text(encoding="utf-8"))
+    for hs in pool.map(read, DIST.rglob("*.html")):
+        for h in set(hs) - bad:
             p = DIST / html.unescape(h).lstrip("/")
             if not (p.is_file() or (p / "index.html").is_file() or Path(str(p) + ".html").is_file()):
                 bad.add(h)
