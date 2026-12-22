@@ -6,6 +6,7 @@
 """
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -32,6 +33,7 @@ if __name__ == "__main__":
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 30
     cmd = ["aws", "logs", "filter-log-events", "--region", REGION, "--log-group-name", GROUP, "--output", "json"]
     cmd += ["--filter-pattern", '"search_miss"', "--start-time", str(int((time.time() - days * 86400) * 1000))]
-    got = json.loads(subprocess.run(cmd, check=True, stdout=subprocess.PIPE).stdout)
+    env = os.environ | {"PYTHONUTF8": "1", "AWS_CLI_OUTPUT_ENCODING": "UTF-8"}  # Windows では既定が CP932 になる
+    got = json.loads(subprocess.run(cmd, check=True, stdout=subprocess.PIPE, env=env).stdout)
     for row in collect([e["message"] for e in got["events"]]):
         print(*row, sep="\t")
