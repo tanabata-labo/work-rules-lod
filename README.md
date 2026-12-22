@@ -53,3 +53,4 @@ for row in g.query(open("queries/Q08.rq", encoding="utf-8").read()):
 
 - 厚生労働省「[モデル就業規則](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/model/index.html)」。過去の版は国立国会図書館インターネット資料収集保存事業（WARP）から取得しました。版ごとの取得元は `data.ttl` に書いてあります。
 - このデータは [CC BY 4.0](LICENSE) です。使うときは、上の「厚生労働省が作成したものではない」という表示も残してください。
+- `server/`・`site/`・`edge/` のコードは [MIT](LICENSE-CODE) です。

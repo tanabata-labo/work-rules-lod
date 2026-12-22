@@ -51,4 +51,4 @@ URI ごとのページは `site/build_site.py` で作ります。URI の振り�
 
 ## ライセンス
 
-データは [CC BY 4.0](../LICENSE) です。`server/`・`site/`・`edge/` のコードのライセンスは検討中です。
+データは [CC BY 4.0](../LICENSE) です。`server/`・`site/`・`edge/` のコードは [MIT](../LICENSE-CODE) です。
