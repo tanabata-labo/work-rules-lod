@@ -66,7 +66,7 @@ export default {
     }
 
     const { success } = await env[route.limit].limit({ key: clientKey(request.headers.get('cf-connecting-ip') ?? '') });
-    if (!success) return say(429, '回数が多すぎるため、しばらく止めています。5分ほど待ってからお試しください。', { 'retry-after': '300' });
+    if (!success) return say(429, '回数が多すぎます。1分ほど待ってからお試しください。', { 'retry-after': '60' });
 
     let body;
     if (request.method === 'POST') {

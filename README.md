@@ -41,13 +41,18 @@ for row in g.query(open("queries/Q08.rq", encoding="utf-8").read()):
 
 書籍『Ontology Pipeline』が示す6つのステージの順（統制語彙、メタデータスキーマ、タクソノミー、シソーラス、オントロジー、ナレッジグラフ）に、図書館情報学の規格（ANSI/NISO Z39.19、SKOS、Dublin Core、IFLA LRM）に沿って作りました。候補は LLM が出し、人が承認しています。用語は国立国会図書館件名標目表に、根拠の条文は e-Gov 法令検索につないでいます。
 
+## 使い方
+
+- **URI を開く**: [https://lod.tanabata-inst.com/work-rules/](https://lod.tanabata-inst.com/work-rules/)。どの URI もブラウザで開けます。`Accept: text/turtle` か `application/ld+json` を付けると、その形で返ります。
+- **SPARQL で引く**: `https://lod-api.tanabata-inst.com/work-rules/sparql`（SPARQL 1.1 の検索。読み取りだけ。認証は要りません）
+- **AI から使う（MCP）**: `https://lod-api.tanabata-inst.com/work-rules/mcp`（Streamable HTTP。認証は要りません）。言葉からの検索、URI の内容の取得、SPARQL などの道具があります。
+- 検索の言葉のうち、うまく合わなかったものは、検索を良くするために記録します。くわしくは [server/README.md](server/README.md) を見てください。
+
 ## 使う前に
 
 - 用語の定義、分類、設ける根拠などの意味の判断は、**労務の専門家の確認を受けていません。**
 - 条と解説が触れている用語（`dcterms:subject`）は、本文の文字の一致で機械的に付けたものです。
 - 法的な判断には使わず、原本と法令を確かめてください。
-
-- URI（`https://lod.tanabata-inst.com/work-rules/…`）は、まだブラウザで開けません。準備中です。
 
 ## 出典とライセンス
 

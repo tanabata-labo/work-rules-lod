@@ -1,6 +1,6 @@
 # SPARQL エンドポイントと MCP サーバ
 
-公開先は `https://lod-api.tanabata-inst.com` です（準備中）。URI のページ（`https://lod.tanabata-inst.com`）とは経路を分けています。
+公開先は `https://lod-api.tanabata-inst.com` です。URI のページ（`https://lod.tanabata-inst.com`）とは経路を分けています。
 
 AWS Lambda で動かす、読み取り専用のサーバです。前に Cloudflare Workers の中継（`edge/gateway.js`）を置きます。データは、このリポジトリの `data.ttl`・`vocabulary.ttl`・`ontology.ttl` をメモリに読み込みます。
 
@@ -29,7 +29,7 @@ AWS Lambda で動かす、読み取り専用のサーバです。前に Cloudfla
 
 ## 守り
 
-- 中継が IP ごとに回数を数え、多すぎる相手を5分間断ります。
+- 中継が IP ごとに回数を数え、多すぎる相手を断ります（SPARQL は1分60回、MCP は1分300回まで）。
 - 問い合わせは別のプロセスで動かし、8秒で止めます。
 - SERVICE は断ります。Linux では、データを読み終えた子プロセスが新しい通信路を開けないようにもしています。
 - 問い合わせは10,000文字、結果は約4.5MBまでです。
