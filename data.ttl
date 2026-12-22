@@ -7214,7 +7214,7 @@
     dcterms:hasPart <https://lod.tanabata-inst.com/work-rules/dataset/source-text> ;
     dcterms:issued "2026-12-22"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-23"^^xsd:date ;
+    dcterms:modified "2026-12-22"^^xsd:date ;
     dcterms:rights "Source: \"Model Work Rules\", website of the Ministry of Health, Labour and Welfare (MHLW), Japan. This dataset was created by Tanabata Institute (株式会社七夕研究所) by editing and processing Chapters 4 to 6 of that document. It was not created by MHLW."@en,
         "出典：厚生労働省ホームページ「モデル就業規則」。このデータは、同資料の第4章から第6章をもとに株式会社七夕研究所が加工して作成したもので、厚生労働省が作成したものではありません。"@ja ;
     dcterms:source <https://lod.tanabata-inst.com/work-rules/version/h30-01>,

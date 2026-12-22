@@ -14,7 +14,7 @@
 | `queries/` | 12の問いの SPARQL |
 | [`server/`](server/README.md) | SPARQL エンドポイントと MCP サーバのコード |
 | `site/`・`edge/` | URI ごとのページを作るコードと、形式の振り分け |
-| [`source-discrepancies.md`](source-discrepancies.md) | 原本で見つかった、引用の番号のずれ |
+| [`source-discrepancies.md`](source-discrepancies.md) | 原本で見つかった、引用の番号のずれと字の誤り |
 
 ## 答えられる問いの例
 
@@ -36,7 +36,7 @@ for row in g.query(open("queries/Q08.rq", encoding="utf-8").read()):
 
 ## 原本の誤りが見つかりました
 
-版・条・法令の時点をつないだことで、解説の中の引用の番号のずれが2種類・14か所見つかりました。どちらも後の版で直っています。くわしくは [source-discrepancies.md](source-discrepancies.md) を見てください。
+版・条・法令の時点をつないだことで、解説の中の引用の番号のずれが2種類・14か所見つかりました。どちらも後の版で直っています。原文を取り出すときに、字の誤りも9種類見つかりました（うち3種類は令和7年12月版にもあります）。くわしくは [source-discrepancies.md](source-discrepancies.md) を見てください。
 
 ## 作り方
 
