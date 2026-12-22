@@ -266,7 +266,7 @@ def index() -> str:
     rows = "".join(f"<tr><td>{link(a, None)}</td><td>{esc(v(c, DCTERMS.description))}</td></tr>" for a, c in ch)
     lis = lambda xs: "<ul>" + "".join(f"<li>{link(x, None)}</li>" for x in xs) + "</ul>"
     body = f"""<p class="lead">厚生労働省「モデル就業規則」の7つの版（平成30年1月〜令和7年12月）の第4章から第6章を、原文・用語・版の変化・根拠の法令でたどれるようにしたデータです。</p>
-<p class="warn"><strong>原本の誤りを見つけました。</strong> 版と条と法令の時点をつないだところ、解説の中の引用の番号のずれが14か所ありました。どれも後の版で直っています。字の誤りも9種類あり、3種類は現行の版にもあります。<a href="/work-rules/source-discrepancies.html">くわしく見る</a></p>
+<p class="warn"><strong>原本の誤りを見つけました。</strong> 版と条と法令の時点をつないだところ、解説の中の引用の番号のずれが14か所、規程例の中の番号のずれが6か所ありました。どれも後の版で直っています。字の誤りも9種類あり、3種類は現行の版にもあります。<a href="/work-rules/source-discrepancies.html">くわしく見る</a></p>
 <h2>使い方</h2>{props([("SPARQL", '<a href="/work-rules/sparql.html">入力画面で試す</a>。エンドポイントは <code>' + API + 'sparql</code>'), ("AI から使う（MCP）", f"<code>{API}mcp</code> を、Claude などのコネクタに登録します。認証は要りません。就業規則の調べ方と、自社の就業規則との見比べ方の手引き（スキル）も一緒に届きます（対応しているアプリだけ）。"), ("まとめて取る", "・".join(f'<a href="/work-rules/{d}">{d}</a>' for d in DUMPS)), ("URI", f'<a href="/work-rules/term/c050">{B}term/c050</a> のように、用語・条・法令の条文がそれぞれ URI を持ちます。Accept で Turtle や JSON-LD も取れます。'), ("項目の定義", '<a href="/work-rules/def">型と項目の一覧</a>')])}
 <h2>版</h2>{lis(eds)}
 <h2>現行の版の条（第4〜6章）</h2>{lis(arts)}
