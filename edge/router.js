@@ -44,14 +44,6 @@ function handler(event) {
     var accept = r.headers.accept ? r.headers.accept.value : '';
     if (uri === '/' || uri === '/work-rules/') { r.uri = uri + 'index.html'; return r; }
     if (uri === '/work-rules') { return redirect(301, 'Moved Permanently', '/work-rules/'); }
-    if (uri === '/work-rules/mcp' || uri === '/work-rules/health') { return r; }
-    if (uri === '/work-rules/sparql') {
-        // ブラウザで開いたときだけ入力画面へ。問い合わせはそのまま通す
-        if (r.method === 'GET' && !r.querystring.query && accept.indexOf('text/html') !== -1) {
-            return redirect(303, 'See Other', '/work-rules/sparql.html');
-        }
-        return r;
-    }
     if (uri.indexOf('/work-rules/') === 0 && !FILE.test(uri) && uri.slice(-1) !== '/') {
         return redirect(303, 'See Other', uri + extension(accept));
     }

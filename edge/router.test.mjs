@@ -19,17 +19,14 @@ test('URI は求める形式の文書へ 303 で送る', () => {
 test('名前に点を含む URI も、文書と取り違えない', () => {
   assert.equal(go(W + 'file/r07-12.pdf', BROWSER).headers.location.value, W + 'file/r07-12.pdf.html');
 });
-test('文書・表紙・エンドポイントはそのまま通す', () => {
+test('文書と表紙はそのまま通す', () => {
   assert.equal(go('/', BROWSER).uri, '/index.html');
   assert.equal(go(W, BROWSER).uri, W + 'index.html');
   assert.equal(go('/work-rules', BROWSER).headers.location.value, W);
-  for (const u of ['term/c050.ttl', 'data.ttl', 'style.css', 'mcp', 'health']) assert.equal(go(W + u, BROWSER).uri, W + u);
+  for (const u of ['term/c050.ttl', 'data.ttl', 'style.css']) assert.equal(go(W + u, BROWSER).uri, W + u);
 });
-test('SPARQL は、ブラウザで開いたときだけ入力画面へ', () => {
+test('エンドポイントに似た URL を開くと、入力画面へ送る', () => {
   assert.equal(go(W + 'sparql', BROWSER).headers.location.value, W + 'sparql.html');
-  assert.equal(go(W + 'sparql', BROWSER, { query: { value: 'ASK{}' } }).uri, W + 'sparql');
-  assert.equal(go(W + 'sparql', 'application/sparql-results+json').uri, W + 'sparql');
-  assert.equal(go(W + 'sparql', BROWSER, {}, 'POST').uri, W + 'sparql');
 });
 test('大きさは CloudFront Functions の上限 10KB に収まる', () => {
   assert.ok(readFileSync(new URL('./router.js', import.meta.url)).length < 10240);

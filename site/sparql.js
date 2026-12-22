@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const samples = JSON.parse($('samples').textContent);
 const BASE = 'https://lod.tanabata-inst.com/';
+const ENDPOINT = (location.hostname === '127.0.0.1' ? '' : 'https://lod-api.tanabata-inst.com') + '/work-rules/sparql';
 for (const [i, s] of samples.entries()) $('sample').append(new Option(s.title, i));
 const show = () => { $('query').value = samples[$('sample').value].query; };
 $('sample').addEventListener('change', show);
@@ -22,13 +23,13 @@ async function run() {
   $('status').textContent = '実行しています…';
   $('result').replaceChildren();
   try {
-    const res = await fetch('/work-rules/sparql', {
+    const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/sparql-query', Accept: 'application/sparql-results+json, text/turtle;q=0.9' },
       body: $('query').value,
     });
     const text = await res.text();
-    if (!res.ok) { $('status').textContent = res.status === 403 || res.status === 429 ? '回数が多すぎるため、しばらく止めています。5分ほど待ってからお試しください。' : text; return; }
+    if (!res.ok) { $('status').textContent = text; return; }
     if (!(res.headers.get('content-type') || '').includes('sparql-results')) {
       const pre = document.createElement('pre'); pre.textContent = text; $('result').append(pre); $('status').textContent = '結果'; return;
     }

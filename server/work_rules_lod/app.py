@@ -28,8 +28,8 @@ CORS = {
 }
 SERVICE_DESCRIPTION = """@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-<https://lod.tanabata-inst.com/work-rules/sparql> a sd:Service ;
-  sd:endpoint <https://lod.tanabata-inst.com/work-rules/sparql> ;
+<https://lod-api.tanabata-inst.com/work-rules/sparql> a sd:Service ;
+  sd:endpoint <https://lod-api.tanabata-inst.com/work-rules/sparql> ;
   sd:supportedLanguage sd:SPARQL11Query ;
   sd:resultFormat <http://www.w3.org/ns/formats/SPARQL_Results_JSON>, <http://www.w3.org/ns/formats/SPARQL_Results_XML>,
     <http://www.w3.org/ns/formats/SPARQL_Results_CSV>, <http://www.w3.org/ns/formats/Turtle> ;
@@ -116,7 +116,7 @@ def build_server() -> MCPServer:
 
 
 class Gate:
-    """いちばん外側。CloudFront を通らない呼び出しを断り、CORS を付け、/mcp の GET を断る。"""
+    """いちばん外側。中継（edge/gateway.js）を通らない呼び出しを断り、CORS を付け、/mcp の GET を断る。"""
 
     def __init__(self, app):
         self.app = app

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
 HOST = "https://lod.tanabata-inst.com"
 B = HOST + "/work-rules/"
+API = "https://lod-api.tanabata-inst.com/work-rules/"
 WR, LRM, XL = Namespace(B + "def#"), Namespace("http://iflastandards.info/ns/lrm/lrmer/"), Namespace("http://www.w3.org/2008/05/skos-xl#")
 NDL = Namespace("http://ndl.go.jp/dcndl/terms/")
 REPO = "https://github.com/tanabata-labo/work-rules-lod"
@@ -212,7 +213,7 @@ def index() -> str:
     lis = lambda xs: "<ul>" + "".join(f"<li>{link(x, None)}</li>" for x in xs) + "</ul>"
     body = f"""<p class="lead">厚生労働省「モデル就業規則」の7つの版（平成30年1月〜令和7年12月）の第4章から第6章を、用語・条・版の変化・根拠の法令でたどれるようにしたデータです。</p>
 <p class="warn"><strong>原本の番号のずれを見つけました。</strong> 版と条と法令の時点をつないだところ、解説の中の引用の番号のずれが14か所ありました。どれも後の版で直っています。<a href="/work-rules/source-discrepancies.html">くわしく見る</a></p>
-<h2>使い方</h2>{props([("SPARQL", '<a href="/work-rules/sparql.html">入力画面で試す</a>。エンドポイントは <code>' + B + 'sparql</code>'), ("AI から使う（MCP）", f"<code>{B}mcp</code> を、Claude などのコネクタに登録します。認証は要りません。"), ("まとめて取る", "・".join(f'<a href="/work-rules/{d}">{d}</a>' for d in DUMPS)), ("URI", f'<a href="/work-rules/term/c050">{B}term/c050</a> のように、用語・条・法令の条文がそれぞれ URI を持ちます。Accept で Turtle や JSON-LD も取れます。'), ("項目の定義", '<a href="/work-rules/def">型と項目の一覧</a>')])}
+<h2>使い方</h2>{props([("SPARQL", '<a href="/work-rules/sparql.html">入力画面で試す</a>。エンドポイントは <code>' + API + 'sparql</code>'), ("AI から使う（MCP）", f"<code>{API}mcp</code> を、Claude などのコネクタに登録します。認証は要りません。"), ("まとめて取る", "・".join(f'<a href="/work-rules/{d}">{d}</a>' for d in DUMPS)), ("URI", f'<a href="/work-rules/term/c050">{B}term/c050</a> のように、用語・条・法令の条文がそれぞれ URI を持ちます。Accept で Turtle や JSON-LD も取れます。'), ("項目の定義", '<a href="/work-rules/def">型と項目の一覧</a>')])}
 <h2>版</h2>{lis(eds)}
 <h2>現行の版の条（第4〜6章）</h2>{lis(arts)}
 <h2>版の間で変わったこと</h2><p class="sub">新設と、中身の変化だけを載せています。</p><div class="scroll"><table><thead><tr><th scope="col">条</th><th scope="col">変わったこと</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -239,7 +240,7 @@ def sparql_page() -> str:
         head, rest = f.read_text(encoding="utf-8").split("\n", 1)
         qs.append({"title": head.removeprefix("# "), "query": rest.strip()})
     data = json.dumps(qs, ensure_ascii=False).replace("<", "\\u003c")
-    body = f"""<p>読み取り専用で、認証は要りません。エンドポイントは <code>{B}sparql</code> です。</p>
+    body = f"""<p>読み取り専用で、認証は要りません。エンドポイントは <code>{API}sparql</code> です。</p>
 <div class="row"><label for="sample">例を選ぶ</label><select id="sample"></select></div>
 <label for="query" class="sub">問い合わせ文</label><textarea id="query" spellcheck="false"></textarea>
 <div class="row"><button class="main" id="run" type="button">実行する</button><span id="status" role="status"></span></div><div id="result" class="scroll"></div>
