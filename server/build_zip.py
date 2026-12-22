@@ -20,7 +20,7 @@ subprocess.run(
 )
 shutil.copytree(HERE / "work_rules_lod", PKG / "work_rules_lod", ignore=shutil.ignore_patterns("__pycache__"))
 (PKG / "data").mkdir()
-for n in ("data.ttl", "vocabulary.ttl", "ontology.ttl", "LICENSE", "README.md"):
+for n in ("data.ttl", "text.ttl", "vocabulary.ttl", "ontology.ttl", "LICENSE", "README.md"):
     shutil.copyfile(ROOT / n, PKG / "data" / n)
 target = OUT / "work-rules-lod.zip"
 with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:

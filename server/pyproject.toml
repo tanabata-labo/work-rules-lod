@@ -1,9 +1,9 @@
 [project]
 name = "work-rules-lod-server"
-version = "0.1.0"
+version = "0.2.0"
 description = "モデル就業規則 Linked Data の SPARQL エンドポイントと MCP サーバ"
 requires-python = ">=3.12"
-dependencies = ["mangum>=0.21", "mcp>=2.0.0,<3", "pyoxigraph>=0.5.14,<0.6"]
+dependencies = ["mangum>=0.21", "mcp[skills]>=2.4.0,<2.5", "pyoxigraph>=0.5.14,<0.6"]
 
 [dependency-groups]
 dev = ["pytest", "ruff", "rdflib>=7"]

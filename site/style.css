@@ -22,3 +22,5 @@ button.main{background:var(--link);border-color:var(--link);color:var(--bg);curs
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--sub);font-size:13px}
 @media (max-width:560px){dl.props{grid-template-columns:1fr}dl.props>dt{border:0;padding-bottom:0}dl.props>dd{padding-top:2px}h1{font-size:23px}}
+.source blockquote{margin:10px 0;padding:4px 18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px}
+.source blockquote p,.source .caption p{margin:.55em 0}.source .caption{color:var(--sub)}.source td{border:1px solid var(--line);padding:6px 10px;min-width:4.5em}

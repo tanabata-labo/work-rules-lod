@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pyoxigraph as ox
 
-FILES = ("data.ttl", "vocabulary.ttl", "ontology.ttl")
+FILES = ("data.ttl", "text.ttl", "vocabulary.ttl", "ontology.ttl")
 #: 結果の大きさの上限。Lambda の応答は 6MB までなので、その手前に置く
 MAX_BYTES = 4_500_000
 

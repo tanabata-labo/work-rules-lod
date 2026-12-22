@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -162,6 +163,41 @@ def test_mcp_basics():
     assert call("GET", "/work-rules/mcp")["statusCode"] == 405
 
 
+def test_skills_are_served():
+    """SEP-2640。新しい版の MCP（2026-07-28）で、名乗り・一覧・中身が取れること。"""
+    meta = {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {"name": "t", "version": "1"},
+        "io.modelcontextprotocol/clientCapabilities": {"extensions": {"io.modelcontextprotocol/skills": {}}},
+    }
+
+    def new(method, name=None, **params):
+        extra = {"mcp_name": name} if name else {}
+        res = call(
+            "POST", "/work-rules/mcp",
+            body=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": {**params, "_meta": meta}}),
+            content_type="application/json", accept="application/json, text/event-stream",
+            mcp_protocol_version="2026-07-28", mcp_method=method, **extra,
+        )  # fmt: skip
+        assert res["statusCode"] == 200, text(res)
+        return json.loads(text(res))["result"]
+
+    found = new("server/discover")
+    assert "2026-07-28" in found["supportedVersions"] and "io.modelcontextprotocol/skills" in found["capabilities"]["extensions"]
+    skills = new("skills/list")["skills"]
+    assert {s["frontmatter"]["name"] for s in skills} == {"model-work-rules-lookup", "compare-own-work-rules"}
+    names = {f.__name__ for f in tools.ALL}
+    for s in skills:
+        assert len(s["frontmatter"]["description"]) <= 1024
+        body = new("resources/read", name=s["uri"], uri=s["uri"])["contents"][0]["text"]
+        assert new("skills/get", name=s["uri"], uri=s["uri"])["skill"]["uri"] == s["uri"]
+        # 手引きに書いた道具と項目が、本当にあること
+        used = set(re.findall(r"`([a-z_]+)`", body))
+        fields = {"weak", "text", "text_changes", "changes", "page", "laws", "established_by", "everyday_sense", "easily_confused_with"}
+        fields |= {"commentary", "option_caption", "laws_cited_in_rule", "laws_cited_in_commentary", "notes_on_source_errors"}
+        assert used <= names | fields | {"number_in_each_edition"}, used - names - fields
+
+
 def test_mcp_error_is_readable():
     err, msg = tool("dereference", uri="term/none")
     assert err and "search で探してください" in msg
@@ -229,6 +265,30 @@ def test_every_uri_can_be_dereferenced():
     for r in rows:
         d = tools.dereference(r["s"])
         assert d["uri"] == r["s"] and d["kind"] and len(json.dumps(d, ensure_ascii=False)) < 60_000, r["s"]
+
+
+def test_source_text_and_links():
+    """原文と、人が読むページへのリンクが、どの道具からも返ること。"""
+    r = tools.get_article(number=22)
+    assert [a["option"] for a in r["articles"]] == ["例1", "例2"]
+    assert "労働したものとみなす" in r["articles"][0]["text"] and "まで繰り下げる" in r["articles"][1]["text"]
+    assert all(re.search(r"\.pdf#page=\d+$", a["page"]) for a in r["articles"]) and "努力義務" in r["commentary"][0]["text"]
+    assert "commentary" not in tools.get_article(number=22, include_commentary=False)
+    law = tools.dereference("term/c050")["laws"][0]
+    assert law["page"].startswith("https://laws.e-gov.go.jp/law/322AC0000000049/") and "#Mp-Ch_4-At_39" in law["page"]
+    assert all("#" in x["law_page"] for x in tools.find_by_law("労基法", "37")["cited_by"])
+    c = tools.compare_editions("r05-07")
+    assert any("立候補" in p or "候補者" in p for x in c["text_changes"] for y in x["passages"] for p in y["new"])
+    assert len(json.dumps(tools.compare_editions("h30-01", include_commentary=True), ensure_ascii=False)) < 100_000
+    hit = tools.search("下の表のとおり勤続期間に応じた日数")["results"]
+    assert any(x["matched"] == "規程例の原文" and "勤続期間に応じた日数" in x["passage"] for x in hit)
+
+
+def test_every_article_has_text_and_page():
+    n = "SELECT (COUNT(DISTINCT ?x) AS ?n) { ?x a ?t . VALUES ?t { wr:Article wr:Commentary wr:ChapterIntro } "
+    total = tools.q(n + "}")[0]["n"]
+    assert total == tools.q(n + "?x wr:sourceText ?s ; foaf:page ?p }")[0]["n"] == "463"
+    assert not tools.q("SELECT ?x { ?x a wr:LawProvision FILTER NOT EXISTS { ?x foaf:page ?p } }")
 
 
 def test_helpers_give_approved_answers():

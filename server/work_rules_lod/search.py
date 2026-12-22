@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 KINDS = {"term": "用語", "article": "条", "law": "法令の条文", "change": "版の間の変化"}
 WEAK = 25  # これより低い点は「弱い一致」として返す
+BODY = 30  # 原文に言葉がそのまま出てくるときの点
 UNSURE = 60  # いちばん上がこれより低い検索は、言葉を記録する。独立の70問では、外れた12問のうち11問がここに入った
 
 
@@ -44,6 +45,7 @@ class Doc:
     summary: str
     extra: dict = field(default_factory=dict)
     entry: list[str] = field(default_factory=list)  # 検索専用の言い換え
+    bodies: list[tuple[str, str]] = field(default_factory=list)  # 原文。長いので、言葉がそのまま出てくるときだけ見る
 
     def __post_init__(self):
         self.n = [x for x in dict.fromkeys(norm(x) for x in [self.name, *self.names]) if x]
@@ -52,6 +54,16 @@ class Doc:
         self.name_grams = [grams(x) for x in self.n]
         self.t = [(label, norm(x)) for label, x in self.texts if x]
         self.text_grams = [(label, grams(x)) for label, x in self.t]
+        self.b = [(label, norm(x)) for label, x in self.bodies]
+
+    def passage(self, word: str) -> str | None:
+        """原文のうち、言葉が出てくるところの前後。"""
+        for label, x in self.bodies:
+            for line in x.split("\n"):
+                if word in norm(line):
+                    at = next((i for i in range(len(line)) if norm(line[i:]).startswith(word)), 0)
+                    return f"{label}: {'…' if at > 40 else ''}{line[max(0, at - 40) : at + 80]}{'…' if at + 80 < len(line) else ''}"
+        return None
 
 
 class Index:
@@ -87,6 +99,8 @@ class Index:
             s = 35.0 if word in t else 30 * self._cover(q, tg)
             if s > text:
                 text, label = s, lab
+        if len(word) > 1 and text < BODY and (found := next((lab for lab, t in d.b if word in t), None)):
+            text, label = BODY, found
         return (best + text / 4, why) if best >= text else (text + best / 4, label)
 
     def search(self, query: str, kind: str | None, limit: int) -> tuple[int, list[tuple[float, str, Doc]]]:
