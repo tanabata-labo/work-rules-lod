@@ -1,12 +1,15 @@
 """MCP の道具。答えには必ず、根拠の URI と版と注意書きを付ける。"""
 
+import json
+import logging
 import re
 from functools import lru_cache
 from pathlib import Path
 
 from .engine import QueryError, engine
-from .search import KINDS, WEAK, Doc, Index, norm
+from .search import KINDS, UNSURE, WEAK, Doc, Index, norm
 
+log = logging.getLogger("work_rules_lod")
 B = "https://lod.tanabata-inst.com/work-rules/"
 PRE = f"""PREFIX wr: <{B}def#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -127,6 +130,15 @@ def index() -> Index:
     return Index(docs)
 
 
+def _log_miss(query: str, kind: str | None, hits: list) -> None:
+    """言い換え表を足す材料として、名前にほぼそのまま合ったもの以外の言葉を残す。集めるのは search_misses.py。"""
+    s = re.sub(r"\S+@\S+", "＊", " ".join(query.split()))
+    s = re.sub(r"\d(?:[\d-]{3,})\d", "＊", s)  # 電話番号など。年や条の番号（4桁まで）は残す
+    score, _, d = hits[0] if hits else (0, "", None)
+    row = {"event": "search_miss", "query": s, "kind": kind, "best": d and d.name, "score": round(score)}
+    log.info(json.dumps(row, ensure_ascii=False))
+
+
 def search(query: str, kind: str | None = None, limit: int = 10) -> dict:
     """言葉から、用語・条・法令の条文・版の間の変化を探す。何かを調べるときは、まずこれを使う。
 
@@ -134,6 +146,7 @@ def search(query: str, kind: str | None = None, limit: int = 10) -> dict:
     見つからないときや弱い一致（weak）だけのときは、法令や就業規則での言い方に言い換え、空白で並べて探し直す
     （例: 「忌引き」→「慶弔 近親者の死亡」）。1つでも合えば候補に出る。kind は term（用語）、article（条）、law（法令の条文）、
     change（版の間の変化）のどれか。省くと全部。見つけた uri を dereference に渡すと、くわしい内容が得られる。
+    用語などの名前にほぼそのまま合ったもの以外の言葉は、検索を良くするために記録する。氏名などの個人の情報は入れないこと。
     """
     if not query.strip():
         raise ValueError("探す言葉を入れてください。")
@@ -147,6 +160,8 @@ def search(query: str, kind: str | None = None, limit: int = 10) -> dict:
         | ({"weak": True} if s < WEAK else {})
         for s, why, d in hits
     ]
+    if not hits or hits[0][0] < UNSURE:
+        _log_miss(query, kind, hits)
     message = None
     if not hits or hits[0][0] < WEAK:
         message = "はっきり合うものがありません。法令や就業規則での言い方に言い換えて、探し直してください。"

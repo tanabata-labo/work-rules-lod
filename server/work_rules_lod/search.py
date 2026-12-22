@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 KINDS = {"term": "用語", "article": "条", "law": "法令の条文", "change": "版の間の変化"}
 WEAK = 25  # これより低い点は「弱い一致」として返す
+UNSURE = 60  # いちばん上がこれより低い検索は、言葉を記録する。独立の70問では、外れた12問のうち11問がここに入った
 
 
 def norm(s: str) -> str:

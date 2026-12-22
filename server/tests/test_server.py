@@ -187,6 +187,20 @@ def test_search():
             tools.search(**bad)
 
 
+def test_only_missed_words_are_logged(caplog):
+    from search_misses import collect
+
+    caplog.set_level("INFO", logger="work_rules_lod")
+    tools.search("有休")
+    assert not caplog.messages
+    tools.search("量子コンピュータ")
+    tools.search("量子コンピュータ")
+    tools.search("ghijk@example.com 090-1234-5678")
+    rows = collect(["[INFO]\t2027-01-01T00:00:00Z\tid\t" + m for m in caplog.messages] + ["START RequestId: x"])
+    assert rows[0][:2] == (2, "量子コンピュータ")
+    assert [r[1] for r in rows[1:]] == ["＊ ＊"]
+
+
 def test_search_quality():
     """用語名・別の表記は必ず3位以内。日常の言い方は、独立に作った問いで割合を見る。"""
     from eval_search import holdout, rank

@@ -21,7 +21,7 @@ def lambda_handler(event, context):
     start = time.perf_counter()
     res = Mangum(create_app(), lifespan="on")(event, context)
     http = event.get("requestContext", {}).get("http", {})
-    # 問い合わせの文と IP アドレスは記録しない
+    # SPARQL の文と IP アドレスは記録しない。検索の言葉は、合い方の弱いものだけ tools.py が残す
     log.info(
         json.dumps(
             {
