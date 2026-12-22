@@ -1,0 +1,21 @@
+# テストだけを行う。配信はしない（AWS の権限を持たせない）
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --with rdflib --with markdown python site/build_site.py
+      - run: node --test edge/router.test.mjs
+      - run: uv run --frozen ruff check .
+        working-directory: server
+      - run: uv run --frozen pytest -q
+        working-directory: server

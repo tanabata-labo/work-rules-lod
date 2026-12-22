@@ -11,6 +11,8 @@
 | `ontology.ttl` | 型と項目 |
 | `shapes.ttl` | データの形の決まり（SHACL） |
 | `queries/` | 12の問いの SPARQL |
+| [`server/`](server/README.md) | SPARQL エンドポイントと MCP サーバのコード |
+| `site/`・`edge/` | URI ごとのページを作るコードと、形式の振り分け |
 | [`source-discrepancies.md`](source-discrepancies.md) | 原本で見つかった、引用の番号のずれ |
 
 ## 答えられる問いの例
