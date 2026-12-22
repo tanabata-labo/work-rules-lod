@@ -111,7 +111,7 @@ def build_server() -> MCPServer:
             "版と条番号が分かっているときは get_article が早い。"
             "答えるときは、どの版の話かを示し、原文から引用し、page のリンク（公表の PDF、e-Gov の条文）を添え、取り違えやすい語が"
             "あれば違いを説明すること。データに無いことを一般知識やほかの調べで補ったら、その部分を分けて書くこと。法改正の動きなど"
-            "新しいことはこのデータに無いので、Web などで確かめること。" + tools.NOTICE
+            "新しいことはこのデータに無い。聞かれたら Web などで確かめること。" + tools.NOTICE
         ),
         version=__version__,
         extensions=[Skills(skills())],
