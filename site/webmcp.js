@@ -35,8 +35,9 @@
   async function call(name, args, signal) {
     const r = await rpc('tools/call', { name, arguments: args ?? {} }, signal);
     const text = (r.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('\n');
-    // 誤りは投げる。文面は道具が書いたもので、AI が直して呼び直す手がかりになる
-    if (r.isError) throw new Error(text || '道具が誤りを返しました。');
+    // 道具の誤りは、投げずに答えとして返す。文面は道具が書いたもので、AI が直して呼び直す手がかりになる。
+    // 投げると、Chrome（159 で確かめた）は文面を捨てて「Tool execution failed.」だけを AI に渡す
+    if (r.isError) return { isError: true, error: text || '道具が誤りを返しました。' };
     if (r.structuredContent) return r.structuredContent;
     try { return JSON.parse(text); } catch { return text; }
   }

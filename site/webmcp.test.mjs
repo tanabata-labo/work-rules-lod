@@ -47,7 +47,7 @@ for (const where of ['toolManager', 'document', 'navigator']) {
 }
 test('道具の誤りは、文面をそのまま投げる', async () => {
   const { registered } = await run({ where: 'document', reply: () => ({ content: [{ type: 'text', text: 'search で探してください。' }], isError: true }) });
-  await assert.rejects(registered[1].tool.execute({ uri: 'x' }), /search で探してください/);
+  assert.deepEqual(await registered[1].tool.execute({ uri: 'x' }), { isError: true, error: 'search で探してください。' });
 });
 test('途中で登録に失敗したら、登録できた分も外す', async () => {
   const { state, registered } = await run({ where: 'document', fail: 'x_dereference', reply: () => ({}) });
