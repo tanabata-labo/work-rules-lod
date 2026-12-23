@@ -23,6 +23,11 @@ NDL = Namespace("http://ndl.go.jp/dcndl/terms/")
 REPO = "https://github.com/tanabata-labo/work-rules-lod"
 DUMPS = ("data.ttl", "text.ttl", "vocabulary.ttl", "ontology.ttl", "shapes.ttl")
 
+# WebMCP は Chrome の試験運用（origin trial）中。登録して得たトークンを site/origin-trial.txt に置くと、全ページに入る
+_trial = ROOT / "site/origin-trial.txt"
+TRIAL = f'<meta http-equiv="origin-trial" content="{html.escape(_trial.read_text(encoding="utf-8").strip())}">' if _trial.exists() else ""
+WEBMCP = TRIAL + f'<script src="/work-rules/webmcp.js" data-endpoint="{API}mcp" data-prefix="work_rules" defer></script>'
+
 pool, pending = ThreadPoolExecutor(16), []
 
 g = Graph()
@@ -130,7 +135,7 @@ def page(title, body, path, kind="", alt=True) -> str:
         foot = f'<p>このページのデータ: <a href="{esc(stem)}.ttl">Turtle</a>・<a href="{esc(stem)}.jsonld">JSON-LD</a></p>'
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} — モデル就業規則 Linked Data</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/work-rules/style.css">{links}</head><body>
+<title>{esc(title)} — モデル就業規則 Linked Data</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/work-rules/style.css">{WEBMCP}{links}</head><body>
 <header class="top"><div class="wrap"><nav aria-label="サイト内"><a href="/work-rules/">モデル就業規則 Linked Data</a><a href="/work-rules/sparql.html">SPARQL を試す</a><a href="/work-rules/source-discrepancies.html">原本で見つかった誤り</a><a href="{REPO}">GitHub</a></nav></div></header>
 <main class="wrap">{f'<p class="kind">{esc(kind)}</p>' if kind else ''}<h1>{esc(title)}</h1>
 {body}
@@ -324,7 +329,7 @@ def main() -> None:
     for n in (*DUMPS, "source-discrepancies.md"):
         shutil.copyfile(ROOT / n, DIST / "work-rules" / n)
     shutil.copytree(ROOT / "queries", DIST / "work-rules/queries")
-    for n in ("style.css", "sparql.js"):
+    for n in ("style.css", "sparql.js", "webmcp.js"):
         shutil.copyfile(ROOT / "site" / n, DIST / "work-rules" / n)
     (DIST / "uris.json").write_text(json.dumps([str(u) for u in subjects]), encoding="utf-8")
     for x in pending:
