@@ -7,7 +7,7 @@ function setup({ allow = true, reply = () => new Response('ok', { headers: { 'co
   const sent = [], keys = [];
   const limiter = (name) => ({ limit: async ({ key }) => { keys.push(name + ' ' + key); return { success: allow }; } });
   globalThis.fetch = async (url, init) => { sent.push({ url: String(url), ...init }); return reply(); };
-  const env = { BACKEND: 'https://abc.lambda-url.test/', ORIGIN_SECRET: 's3cret', SPARQL_LIMIT: limiter('sparql'), MCP_LIMIT: limiter('mcp') };
+  const env = { BACKEND: 'https://abc.lambda-url.test/', BACKEND_EXTINCT_MEDIA: 'https://xyz.lambda-url.test/', ORIGIN_SECRET: 's3cret', SPARQL_LIMIT: limiter('sparql'), MCP_LIMIT: limiter('mcp') };
   const go = (path, init = {}) => gateway.fetch(new Request(API + path, { ...init, headers: { 'cf-connecting-ip': '192.0.2.1', ...init.headers } }), env);
   return { go, sent, keys };
 }
@@ -57,4 +57,22 @@ test('IPv6 は /64 ごとに数える', () => {
   assert.equal(clientKey('2001:0db8:1:2:bbbb:0:0:9'), '2001:db8:1:2');
   assert.equal(clientKey('2001:db8::1'), '2001:db8:0:0');
   assert.equal(clientKey('::1'), '0:0:0:0');
+});
+test('データごとに、別の Lambda へ送る', async () => {
+  const { go, sent, keys } = setup();
+  assert.equal((await go('/extinct-media/mcp', { method: 'POST', body: '{}' })).status, 200);
+  assert.equal((await go('/work-rules/mcp', { method: 'POST', body: '{}' })).status, 200);
+  assert.deepEqual(sent.map((s) => s.url), ['https://xyz.lambda-url.test/extinct-media/mcp', 'https://abc.lambda-url.test/work-rules/mcp']);
+  assert.deepEqual(keys, ['mcp 192.0.2.1', 'mcp 192.0.2.1']);
+  assert.equal((await go('/extinct-media/sparql', { headers: { accept: 'text/html' } })).headers.get('location'), 'https://lod.tanabata-inst.com/extinct-media/sparql.html');
+  assert.equal((await go('/extinct-media/mcp')).status, 405);
+  assert.equal((await go('/other/mcp', { method: 'POST', body: '{}' })).status, 404);
+});
+test('送り先を設定していないデータは、準備中と答える', async () => {
+  const sent = [];
+  globalThis.fetch = async (url) => { sent.push(String(url)); return new Response('ok'); };
+  const env = { BACKEND: 'https://abc.lambda-url.test/', ORIGIN_SECRET: 's', SPARQL_LIMIT: { limit: async () => ({ success: true }) }, MCP_LIMIT: { limit: async () => ({ success: true }) } };
+  const r = await gateway.fetch(new Request(API + '/extinct-media/health'), env);
+  assert.equal(r.status, 503);
+  assert.equal(sent.length, 0);
 });

@@ -1,0 +1,29 @@
+# 公開している口を、外から確かめる。読むだけで、配信はしない（AWS の権限を持たせない）。
+# 配信の後に手で回す。毎日1回も回し、止まっていたら気づけるようにする
+name: smoke
+on:
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: 確かめるデータ（カンマ区切り）
+        default: work-rules
+      pending:
+        description: まだ送り先の無いデータ（カンマ区切り。503 を確かめる）
+        default: ''
+  schedule:
+    - cron: '17 21 * * *' # 日本時間の 6:17
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test e2e/smoke.mjs
+        env:
+          SMOKE_DATASETS: ${{ inputs.datasets || vars.SMOKE_DATASETS || 'work-rules' }}
+          SMOKE_PENDING: ${{ inputs.pending || '' }}
