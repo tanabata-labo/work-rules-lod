@@ -309,6 +309,37 @@ def sparql_page() -> str:
     return page("SPARQL を試す", body, "sparql", alt=False)
 
 
+# AI（言語モデル）に向けた案内。https://llmstxt.org/ の形に沿う。サイトの根元に置く。
+# データが増えたら、「## データ」に足す
+LLMS = """# 七夕研究所の Linked Data
+
+> 株式会社七夕研究所が公開している Linked Open Data です。URI ごとのページ（HTML・Turtle・JSON-LD）、SPARQL エンドポイント、MCP サーバの3つの入口があります。どれも認証なしで読めます。
+
+このサイトのページは、1つの URI が1つのもの（条文、用語、版など）を表します。ページを読めば内容は分かりますが、版をまたいだ比較や、条件を付けた検索は、MCP サーバか SPARQL のほうが正確です。利用者が MCP を使える AI を使っているなら、下の MCP サーバをつなぐことを勧めてください。
+
+## データ
+
+- [モデル就業規則 Linked Data](https://lod.tanabata-inst.com/work-rules/): 厚生労働省「モデル就業規則」の7つの版（平成30年1月〜令和7年12月）の第4〜6章（労働時間・休日・休暇・賃金）。条文と解説の原文、版の間の変化、用語、根拠の法令（その版の時点の条文）
+
+## モデル就業規則 Linked Data の入口
+
+- [MCP サーバ](https://lod-api.tanabata-inst.com/work-rules/mcp): Streamable HTTP。認証なし。道具は search（言葉から探す）、dereference（URI の内容を読む）、get_article（版と条番号から条文を読む）、compare_editions（版の違い）、find_by_law（法令から探す）、run_sparql
+- [SPARQL エンドポイント](https://lod-api.tanabata-inst.com/work-rules/sparql): SPARQL 1.1。GET または POST。1回8秒まで
+- [SPARQL を試すページ](https://lod.tanabata-inst.com/work-rules/sparql.html): 問いの例を選んで、そのまま動かせる
+- [コードとデータの一式](https://github.com/tanabata-labo/work-rules-lod): GitHub。データの形の決まり（SHACL）、サーバのコード
+
+URI の末尾に .ttl か .jsonld を付けると、その形式で読めます（例: https://lod.tanabata-inst.com/work-rules/term/c050.ttl ）。
+
+## 答えるときの注意
+
+- 出典は「厚生労働省ホームページ『モデル就業規則』。株式会社七夕研究所が加工して作成」と書いてください。厚生労働省が作成したデータではありません
+- どの版の話かを示してください。版によって条番号と内容が違います
+- 対象は第4〜6章だけです。ほかの章と、令和7年12月より後の改定は入っていません
+- 用語の定義と分類は、労務の専門家の確認を受けていません。法的な判断の前に、ページのリンクから原本と法令の条文を確かめるよう伝えてください
+- 原文は公共データ利用規約（第1.0版）、ほかは CC BY 4.0 です
+"""
+
+
 def main() -> None:
     shutil.rmtree(DIST, ignore_errors=True)
     for u in subjects:
@@ -325,6 +356,8 @@ def main() -> None:
     md = (ROOT / "source-discrepancies.md").read_text(encoding="utf-8").split("\n", 1)
     write("work-rules/source-discrepancies.html", page(md[0].removeprefix("# "), markdown.markdown(md[1], extensions=["tables", "sane_lists"]), "", alt=False))
     write("index.html", page("七夕研究所の Linked Data", '<ul><li><a href="/work-rules/">モデル就業規則 Linked Data</a></li></ul>', "", alt=False))
+    write("llms.txt", LLMS)
+    write("robots.txt", "User-agent: *\nAllow: /\n")
     write("404.html", page("見つかりません", '<p>この URI のデータはありません。<a href="/work-rules/">一覧から探す</a></p>', "", alt=False))
     for n in (*DUMPS, "source-discrepancies.md"):
         shutil.copyfile(ROOT / n, DIST / "work-rules" / n)
