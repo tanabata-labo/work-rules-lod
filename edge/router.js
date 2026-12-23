@@ -11,6 +11,9 @@ var FORMATS = {
 var FILE = /\.(html|ttl|trig|jsonld|css|js|rq|md|txt)$/;
 // データごとの置き場。/work-rules/…、/extinct-media/…
 var DATASET = /^\/(work-rules|extinct-media)(\/|$)/;
+// 公開前のデータに付ける合い言葉。{ 'extinct-media': 'Basic …' } の形で、基盤の側が下の印のところへ差し込む。
+// ここ（公開リポジトリ）には値を書かない。空なら何も求めない
+var GATE = {/*GATE*/};
 
 function extension(accept) {
     var best = '.html', top = 0;
@@ -41,10 +44,25 @@ function redirect(status, text, to) {
     };
 }
 
+function locked(want, r) {
+    return want && !(r.headers.authorization && r.headers.authorization.value === want);
+}
+
 function handler(event) {
     var r = event.request, uri = r.uri;
     var accept = r.headers.accept ? r.headers.accept.value : '';
     var m = DATASET.exec(uri);
+    if (m && locked(GATE[m[1]], r)) {
+        return {
+            statusCode: 401,
+            statusDescription: 'Unauthorized',
+            headers: {
+                'www-authenticate': { value: 'Basic realm="preview", charset="UTF-8"' },
+                'cache-control': { value: 'no-store' },
+                'x-robots-tag': { value: 'noindex' }
+            }
+        };
+    }
     if (uri === '/' || (m && uri === '/' + m[1] + '/')) { r.uri = uri + 'index.html'; return r; }
     if (m && uri === '/' + m[1]) { return redirect(301, 'Moved Permanently', uri + '/'); }
     if (m && !FILE.test(uri) && uri.slice(-1) !== '/') {
