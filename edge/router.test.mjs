@@ -28,6 +28,30 @@ test('文書と表紙はそのまま通す', () => {
 test('エンドポイントに似た URL を開くと、入力画面へ送る', () => {
   assert.equal(go(W + 'sparql', BROWSER).headers.location.value, W + 'sparql.html');
 });
+test('合い言葉を差し込んだデータは、合い言葉が無いと 401。ほかのデータと表紙には影響しない', () => {
+  const src = readFileSync(new URL('./router.js', import.meta.url), 'utf8');
+  assert.ok(src.includes('{/*GATE*/}'));
+  const want = 'Basic ' + Buffer.from('u:p').toString('base64');
+  const gated = new Function(src.replace('/*GATE*/', `'extinct-media': '${want}'`) + ';return handler;')();
+  const ask = (uri, auth) => gated({ request: { uri, method: 'GET', querystring: {},
+    headers: auth ? { authorization: { value: auth } } : {} } });
+  for (const u of ['/extinct-media', '/extinct-media/', '/extinct-media/item/1', '/extinct-media/data.ttl', '/extinct-media/webmcp.js']) {
+    for (const bad of [undefined, 'Basic ' + Buffer.from('u:x').toString('base64'), want + 'x', 'basic']) {
+      const r = ask(u, bad);
+      assert.equal(r.statusCode, 401, u);
+      assert.match(r.headers['www-authenticate'].value, /^Basic /);
+      assert.equal(r.headers['cache-control'].value, 'no-store');
+    }
+  }
+  assert.equal(ask('/extinct-media/', want).uri, '/extinct-media/index.html');
+  assert.equal(ask('/extinct-media/item/1', want).statusCode, 303);
+  assert.equal(ask('/extinct-media/data.ttl', want).uri, '/extinct-media/data.ttl');
+  assert.equal(ask(W + 'term/c050').statusCode, 303);
+  assert.equal(ask('/').uri, '/index.html');
+  assert.equal(ask('/llms.txt').uri, '/llms.txt');
+  // 差し込まなければ、何も求めない
+  assert.equal(go('/extinct-media/').uri, '/extinct-media/index.html');
+});
 test('大きさは CloudFront Functions の上限 10KB に収まる', () => {
   assert.ok(readFileSync(new URL('./router.js', import.meta.url)).length < 10240);
 });
