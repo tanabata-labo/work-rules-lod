@@ -1,0 +1,7 @@
+{
+  "name": "lod-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test webmcp.e2e.mjs" },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

@@ -14,8 +14,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv run --no-project --with rdflib --with markdown python site/build_site.py
-      - run: node --test edge/router.test.mjs edge/gateway.test.mjs
+      - run: node --test edge/router.test.mjs edge/gateway.test.mjs site/webmcp.test.mjs
       - run: uv run --frozen ruff check .
         working-directory: server
       - run: uv run --frozen pytest -q
         working-directory: server
+
+  # 本物の Chrome で、ページ → WebMCP の登録 → 道具の呼び出し → MCP サーバ、を通しで確かめる。
+  # WebMCP は仕様が動いているので、Chrome の版が上がって口が変わると、ここが落ちて知らせる
+  e2e-webmcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: google-chrome --version
+      - run: uv run --no-project --with rdflib --with markdown python site/build_site.py
+      - run: uv sync --frozen
+        working-directory: server
+      - run: npm ci
+        working-directory: e2e
+      - run: npm test
+        working-directory: e2e
