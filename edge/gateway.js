@@ -6,9 +6,14 @@
 //   - Lambda は、合い言葉（x-origin-secret）の無い呼び出しを断る。ここを通らない近道を塞ぐため
 // 無料プランでは1日10万回で止まる。止まるのは SPARQL と MCP だけで、URI のページは別の経路にある。
 //
-// 環境: BACKEND（Lambda の URL）、ORIGIN_SECRET、SPARQL_LIMIT・MCP_LIMIT（回数制限）
+// データごとに Lambda を分けてあり、パスの頭（/work-rules/、/extinct-media/）で送り先を決める。回数は、データをまたいで IP ごとに数える。
+//
+// 環境: BACKEND（就業規則の Lambda の URL）、BACKEND_EXTINCT_MEDIA（絶滅メディアの Lambda の URL）、ORIGIN_SECRET、
+//       SPARQL_LIMIT・MCP_LIMIT（回数制限）
 
-const SITE = 'https://lod.tanabata-inst.com/work-rules/';
+const SITE = 'https://lod.tanabata-inst.com/';
+// データの名前 → Lambda の URL を持つ環境変数
+const DATASETS = { 'work-rules': 'BACKEND', 'extinct-media': 'BACKEND_EXTINCT_MEDIA' };
 const MAX_BODY = 60000;
 const TIMEOUT_MS = 28000;
 const CORS = {
@@ -19,11 +24,15 @@ const CORS = {
 };
 // Lambda に渡すヘッダー。IP アドレスや Cookie は渡さない
 const PASS = ['accept', 'content-type', 'mcp-session-id', 'mcp-protocol-version', 'mcp-method', 'mcp-name'];
-const ROUTES = {
-  '/work-rules/sparql': { methods: ['GET', 'POST'], limit: 'SPARQL_LIMIT' },
-  '/work-rules/mcp': { methods: ['POST'], limit: 'MCP_LIMIT' },
-  '/work-rules/health': { methods: ['GET'], limit: 'SPARQL_LIMIT' },
+const ENDPOINTS = {
+  sparql: { methods: ['GET', 'POST'], limit: 'SPARQL_LIMIT' },
+  mcp: { methods: ['POST'], limit: 'MCP_LIMIT' },
+  health: { methods: ['GET'], limit: 'SPARQL_LIMIT' },
 };
+const ROUTES = Object.fromEntries(
+  Object.entries(DATASETS).flatMap(([name, backend]) =>
+    Object.entries(ENDPOINTS).map(([end, rule]) => [`/${name}/${end}`, { ...rule, name, backend }])),
+);
 
 const say = (status, text, headers = {}) =>
   new Response(text, { status, headers: { 'content-type': 'text/plain; charset=utf-8', ...CORS, ...headers } });
@@ -55,6 +64,8 @@ export default {
     const url = new URL(request.url);
     const route = Object.hasOwn(ROUTES, url.pathname) ? ROUTES[url.pathname] : null;
     if (!route) return url.pathname === '/' ? Response.redirect(SITE, 302) : say(404, 'Not Found');
+    // まだ送り先を設定していないデータ
+    if (!env[route.backend]) return say(503, '準備中です。');
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (!route.methods.includes(request.method)) {
       return say(405, 'Method Not Allowed', { allow: [...route.methods, 'OPTIONS'].join(', ') });
@@ -62,7 +73,7 @@ export default {
     // ブラウザで開いたときは入力画面へ
     const accept = request.headers.get('accept') ?? '';
     if (url.pathname.endsWith('/sparql') && request.method === 'GET' && !url.searchParams.has('query') && accept.includes('text/html')) {
-      return Response.redirect(SITE + 'sparql.html', 303);
+      return Response.redirect(`${SITE}${route.name}/sparql.html`, 303);
     }
 
     const { success } = await env[route.limit].limit({ key: clientKey(request.headers.get('cf-connecting-ip') ?? '') });
@@ -77,7 +88,7 @@ export default {
     for (const name of PASS) if (request.headers.has(name)) headers.set(name, request.headers.get(name));
     let res;
     try {
-      res = await fetch(new URL(url.pathname + url.search, env.BACKEND), {
+      res = await fetch(new URL(url.pathname + url.search, env[route.backend]), {
         method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch {

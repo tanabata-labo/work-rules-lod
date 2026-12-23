@@ -8,7 +8,9 @@ var FORMATS = {
     'application/ld+json': '.jsonld',
     'application/json': '.jsonld'
 };
-var FILE = /\.(html|ttl|jsonld|css|js|rq|md|txt)$/;
+var FILE = /\.(html|ttl|trig|jsonld|css|js|rq|md|txt)$/;
+// データごとの置き場。/work-rules/…、/extinct-media/…
+var DATASET = /^\/(work-rules|extinct-media)(\/|$)/;
 
 function extension(accept) {
     var best = '.html', top = 0;
@@ -42,9 +44,10 @@ function redirect(status, text, to) {
 function handler(event) {
     var r = event.request, uri = r.uri;
     var accept = r.headers.accept ? r.headers.accept.value : '';
-    if (uri === '/' || uri === '/work-rules/') { r.uri = uri + 'index.html'; return r; }
-    if (uri === '/work-rules') { return redirect(301, 'Moved Permanently', '/work-rules/'); }
-    if (uri.indexOf('/work-rules/') === 0 && !FILE.test(uri) && uri.slice(-1) !== '/') {
+    var m = DATASET.exec(uri);
+    if (uri === '/' || (m && uri === '/' + m[1] + '/')) { r.uri = uri + 'index.html'; return r; }
+    if (m && uri === '/' + m[1]) { return redirect(301, 'Moved Permanently', uri + '/'); }
+    if (m && !FILE.test(uri) && uri.slice(-1) !== '/') {
         return redirect(303, 'See Other', uri + extension(accept));
     }
     return r;
